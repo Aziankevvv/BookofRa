@@ -4,7 +4,7 @@ local cfg = {
   bank=6829, atm="casino_1", bankSide="left", wire="right", monitor="top",
   drive=nil, speaker=nil, -- e.g. "drive_0" and "speaker_1" if the bus is shared
   protocol="banking", timeout=8, volume=1.3, pinDigits=5,
-  stakes={1,2,5,10,20,50,100,200}, folder="/.nilgold",
+  maxBet=200, stakes={1,2,5,10,20,50,100,200}, folder="/.nilgold",
 }
 local floor,abs,min,max=math.floor,math.abs,math.min,math.max
 local sub,rep,concat=string.sub,string.rep,table.concat
@@ -13,10 +13,10 @@ local lines={
   {1,2,3,2,1},{3,2,1,2,3},{2,1,1,1,2},
   {2,3,3,3,2},{3,3,2,1,1},{1,1,2,3,3}
 }
-local names={"BASTET","KOBRA","IBIS","LOTUS","ANCH","AUGE","LAPIS","KRUG","PYRAMIDE","PAPYRUS"}
+local names={"BASTET","COBRA","IBIS","LOTUS","ANKH","EYE","LAPIS","VASE","PYRAMID","PAPYRUS"}
 local pay={
-  {8,90,480,2500},{5,40,200,900},{4,25,120,600},{3,20,90,400},
-  {0,9,46,175},{0,7,32,140},{0,6,25,105},{0,5,21,80},{0,5,20,68},{0,2,12,60}
+  {6,35,90,250},{4,24,65,150},{3,18,55,120},{3,15,45,95},
+  {0,7,24,65},{0,6,20,55},{0,5,17,45},{0,4,14,38},{0,4,12,30},{0,1,6,25}
 }
 -- Independent stops on five circular strips. X = papyrus. Each strip has 35 stops.
 local strips={
@@ -94,13 +94,13 @@ end
 -- Keep the previous generation until the new record is closed and verified.
 local function prefix(id) return cfg.folder.."/"..tostring(id) end
 local function readTable(path)
-  local file=assert(fs.open(path,"r"),"Datei nicht lesbar: "..path)
+  local file=assert(fs.open(path,"r"),"Cannot read file: "..path)
   local data=file.readAll()
   file.close()
   local t=textutils.unserialize(data)
   assert(type(t)=="table" and type(t.seq)=="number" and type(t.game)=="table"
     and (t.phase=="wit" or t.phase=="dep" or t.phase=="play" or t.phase=="done"),
-    "Journal beschaedigt: "..path)
+    "Damaged journal: "..path)
   return t
 end
 local function record(id)
@@ -110,7 +110,7 @@ local function record(id)
     local file=root.."."..i
     if fs.exists(file) then
       local entry=readTable(file)
-      assert(entry.id==id,"Falsche Disk-ID im Journal")
+      assert(entry.id==id,"Wrong disk ID in journal")
       if not newest or entry.seq>newest.seq then newest=entry end
     end
   end
@@ -124,10 +124,10 @@ local function save(id,phase,g)
   local file=root.."."..(seq%2)
   local tmp=root..".tmp"
   local raw=textutils.serialize({seq=seq,phase=phase,game=g,id=id})
-  local handle=assert(fs.open(tmp,"w"),"Kein Speicher fuer Spielstand")
+  local handle=assert(fs.open(tmp,"w"),"Cannot save game")
   handle.write(raw)
   handle.close()
-  assert(readTable(tmp).seq==seq,"Schreibfehler im Journal")
+  assert(readTable(tmp).seq==seq,"Journal write error")
   if fs.exists(file) then fs.delete(file) end
   fs.move(tmp,file)
   if phase=="done" then
@@ -140,24 +140,25 @@ local function keep(id,g)
   save(id,(g.pot>0 or g.free>0) and "play" or "done",g)
 end
 local cmd,argId,decision=...
-if cmd=="pruefen" then
-  local id=assert(tonumber(argId),"nilgold pruefen <Disk-ID>")
+if cmd=="check" or cmd=="pruefen" then
+  if decision=="booked" then decision="gebucht" elseif decision=="declined" then decision="abgelehnt" end
+  local id=assert(tonumber(argId),"nilgold check <disk-id>")
   local entry=record(id)
-  if not entry or entry.phase=="done" then print("Kein offener Vorgang.") return end
+  if not entry or entry.phase=="done" then print("No pending transaction.") return end
   local g=entry.game
   print("Disk "..id.." / Status "..entry.phase)
-  if entry.phase=="play" then print("Fortsetzen mit Karte und PIN.") return end
-  print((entry.phase=="wit" and "Einsatz " or "Gewinn ")..
+  if entry.phase=="play" then print("Resume with the card and PIN.") return end
+  print((entry.phase=="wit" and "Bet $" or "Win $")..
         (entry.phase=="wit" and cost(g) or g.pot))
   if decision~="gebucht" and decision~="abgelehnt" then
-    print("Zuerst Bankprotokoll pruefen!")
-    print("Danach: nilgold pruefen "..id.." gebucht")
-    print("oder:   nilgold pruefen "..id.." abgelehnt")
+    print("Check the bank log first!")
+    print("Then run nilgold check "..id.." booked")
+    print("or nilgold check "..id.." declined")
     return
   end
   if (entry.phase=="wit")==(decision=="gebucht") then keep(id,g)
   else save(id,"done",g) end
-  print("Lokal geklaert. Keine Bankanfrage gesendet.")
+  print("Journal updated locally. No bank request sent.")
   return
 end
 
@@ -189,7 +190,7 @@ local art={
 }
 local palette={
   0xfff6d2,0xffd75a,0xf79a30,0xb65b29,0x743447,0xeb454c,0xff9383,0xba72d7,
-  0x75ffdd,0x11baad,0x13748a,0x579cff,0x384f96,0x232954,0x121533,0x070921
+  0x83ffbb,0x11bc59,0x13748a,0x579cff,0x384f96,0x232954,0x121533,0x070921
 }
 local W,H=242,156
 local mon,left,wire,drive,speaker,dx,dy
@@ -288,24 +289,63 @@ local large={
  ["3"]={30,1,1,14,1,1,30},["4"]={2,6,10,18,31,2,2},["5"]={31,16,16,30,1,1,30},
  ["6"]={14,16,16,30,17,17,14},["7"]={31,1,2,4,8,8,8},["8"]={14,17,17,14,17,17,14},
  ["9"]={14,17,17,15,1,1,14},["-"]={0,0,0,31,0,0,0},["+"]={0,4,4,31,4,4,0},
- ["/"]={1,1,2,4,8,16,16},["="]={0,0,31,0,31,0,0},["%"]={17,1,2,4,8,16,17}
+ ["/"]={1,1,2,4,8,16,16},["="]={0,0,31,0,31,0,0},["%"]={17,1,2,4,8,16,17},["$"]={4,15,20,14,5,30,4}
 }
-local function wide(cx,y,t,c,limit)
+large["."]={0,0,0,0,0,0,4}
+large["<"]={1,2,4,8,4,2,1}
+large[">"]={16,8,4,2,4,8,16}
+large["%"]={25,25,2,4,8,19,19}
+-- Numeric face for the header, stake and ladder. One mask per 7-pixel row.
+local digits={
+  ["0"]={62,99,99,99,99,99,99,99,62},
+  ["1"]={12,28,60,12,12,12,12,12,63},
+  ["2"]={62,99,3,7,14,28,56,112,127},
+  ["3"]={126,3,3,6,30,6,3,3,126},
+  ["4"]={6,14,30,54,102,102,127,6,6},
+  ["5"]={127,96,96,96,126,3,3,3,126},
+  ["6"]={30,48,96,96,126,99,99,99,62},
+  ["7"]={127,3,6,6,12,12,24,24,24},
+  ["8"]={62,99,99,99,62,99,99,99,62},
+  ["9"]={62,99,99,99,63,3,3,6,60},
+  ["$"]={8,62,104,104,62,11,11,62,8}
+}
+-- High-contrast faces. Expand outside strokes and preserve the counters of
+-- letters and digits, even where a regular 2x enlargement does not fit.
+local faces={
+  {{4,3,2,1,0},{1,2,3,4,5,6,7},1},
+  {{4,4,3,2,1,0,0},{1,2,2,3,4,5,6,6,7},1},
+  {{4,4,3,3,2,2,1,1,0,0},{1,1,2,2,3,3,4,4,5,5,6,6,7,7},2},
+}
+local function wide(cx,y,t,c,limit,size)
   t=tostring(t)
-  if #t*6-1>limit then label(cx,y+1,t,c) return end
-  local x=cx-#t*3+1
+  size=size or 1
+  local original=#faces[size][2]
+  while size>1 and #t*(#faces[size][1]+faces[size][3])-faces[size][3]>limit do size=size-1 end
+  local cols,rows,gap=faces[size][1],faces[size][2],faces[size][3]
+  local extent=#t*(#cols+gap)-gap
+  if extent>limit then label(cx,y+floor((original-5)/2),t,c) return end
+  local x=cx-floor(extent/2)
+  y=y+floor((original-#rows)/2)
   for i=1,#t do
-    local gl=large[sub(t,i,i)]
-    if gl then
-      for j=1,7 do
-        local bits=gl[j]
-        for u=4,0,-1 do
-          if bits%2==1 then put(x+u,y+j-1,c) end
+    local ch=sub(t,i,i)
+    local number=size==2 and digits[ch]
+    local gl=large[ch]
+    if number then
+      for j,bits in ipairs(number) do
+        for k=6,0,-1 do
+          if bits%2==1 then put(x+k,y+j-1,c) end
           bits=floor(bits/2)
         end
       end
+    elseif gl then
+      for j,row in ipairs(rows) do
+        local bits=gl[row]
+        for u,bit in ipairs(cols) do
+          if floor(bits/2^bit)%2==1 then put(x+u-1,y+j-1,c) end
+        end
+      end
     end
-    x=x+6
+    x=x+#cols+gap
   end
 end
 local function mini(sym,x,y)
@@ -390,24 +430,25 @@ local function touch(x,y,w,h,action)
   if action then buttons[#buttons+1]={x=x,y=y,w=w,h=h,action=action} end
 end
 local styles={
+  green={"8","9","8","f"}, lime={"9","8","0","f"},
   blue={"c","d","b","0"}, gold={"1","2","0","f"}, red={"5","4","6","0"},
   jade={"8","9","0","f"}, dark={"d","e","c","b"},
 }
 local function button(x,y,w,h,title,style,action,size)
   local colors=styles[style or "blue"]
   box(x+1,y+1,w-2,h-2,colors[2])
-  box(x+1,y+1,w-2,2,colors[1])
+  box(x+1,y+1,w-2,1,colors[1])
   rim(x,y,w,h,colors[1])
   box(x+2,y,w-4,1,colors[3])
   box(x+1,y+h-2,w-2,1,"f")
-  size=size or 1
-  if size==1 and title~="" and title~="..." then
-    wide(x+floor(w/2),y+floor((h-7)/2),title,colors[4],w-4)
-  else label(x+floor(w/2),y+floor((h-5*size)/2),title,colors[4],size) end
+  if title~="" then
+    local face=(size==2 and h>=19) and 3 or (h>=19 and 2 or 1)
+    wide(x+floor(w/2),y+floor((h-#faces[face][2])/2),title,colors[4],w-4,face)
+  end
   touch(x,y,w,h,action)
 end
 local function showMessage(msg,y,tint)
-  label(121,y,msg,tint or "1")
+  wide(121,y-1,msg,tint or "1",236)
 end
 local function logo(y) sprite("logo",66,y) end
 local function welcome()
@@ -416,12 +457,12 @@ local function welcome()
   if not S.id or problem or blocked then
     sprite("disk",110,63)
     panel(19,111,204,34,"2")
-    wide(121,118,problem or blocked or S.msg~="" and S.msg or "DISKETTE EINLEGEN","1",192)
-    showMessage((problem or blocked) and "SIEHE COMPUTER" or "BANKKARTE  /  NILGOLD",132,"8")
+    wide(121,118,problem or blocked or S.msg~="" and S.msg or "INSERT DISK","1",192)
+    showMessage((problem or blocked) and "CHECK COMPUTER" or "NILGOLD  /  BANK CARD",132,"8")
     return
   end
   panel(64,32,114,121)
-  wide(121,38,request and "BANK WIRD GEFRAGT" or S.msg~="" and S.msg or "BANK-PIN",
+  wide(121,38,request and "CHECKING CARD" or S.msg~="" and S.msg or "BANK PIN",
     S.msg~="" and "6" or "1",105)
   for i=1,cfg.pinDigits do
     local x=121+(i-3)*12
@@ -440,10 +481,10 @@ local function money(v)
 end
 local function header()
   logo(0)
-  for _,p in ipairs({{33,"GUTHABEN",S.balance,"8"},{209,"GEWINN",S.game.pot,"1"}}) do
+  for _,p in ipairs({{33,"BALANCE",S.balance,"8"},{209,"WIN",S.game.pot,"1"}}) do
     local n=money(p[3])
-    label(p[1],1,p[2],"0")
-    label(p[1],#n<=8 and 8 or 10,n,p[4],#n<=8 and 2 or 1)
+    wide(p[1],1,p[2],"0",64)
+    wide(p[1],9,"$"..n,p[4],64,2)
   end
   box(0,20,W,1,"2")
 end
@@ -452,9 +493,13 @@ local leftOrder={4,2,9,6,1,7,8,3,5}
 local rightOrder={4,2,8,6,1,7,9,3,5}
 local function badge(x,y,i,active,focus)
   local c=active and colors[i] or "d"
-  box(x,y,12,9,focus and c or "e")
-  rim(x,y,12,9,c)
-  label(x+6,y+2,i,focus and "f" or active and "0" or "c")
+  local ink=active and "f" or "b"
+  if c=="a" then ink="0" end
+  box(x,y,12,9,c)
+  wide(x+6,y+1,i,ink,8)
+  if focus then
+    box(x-1,y,1,9,"0") box(x+12,y,1,9,"0")
+  end
 end
 local function mark(x,y,c)
   rim(16+42*(x-1),21+33*(y-1),42,33,c)
@@ -512,11 +557,11 @@ end
 local function stepper(x,w,title,value,action,locked)
   local c=locked and "d" or "a"
   box(x,132,w,21,"e") rim(x,132,w,21,c)
-  label(x+floor(w/2),134,title,locked and "c" or "8")
-  label(x+floor(w/2),141,value,locked and "b" or "0",2)
+  wide(x+floor(w/2),133,title,locked and "b" or "8",w-4)
+  wide(x+floor(w/2),141,value,locked and "b" or "0",w-24,2)
   if not locked then
     for _,v in ipairs({{x+8,"-"},{x+w-9,"+"}}) do
-      label(v[1],138,v[2],"1",2)
+      wide(v[1],140,v[2],"1",9,2)
       touch(v[1]-8,132,17,21,action..v[2])
     end
   end
@@ -533,59 +578,67 @@ local function soundButton(x)
 end
 local function statusLine()
   local g=S.game
-  if request then return request.kind=="dep" and "GEWINN WIRD GEBUCHT" or "EINSATZ WIRD GEBUCHT" end
-  if S.spin then return "WALZEN DREHEN" end
-  if S.preview then return "LINIE "..S.preview..(S.preview<=g.lines and "  AKTIV" or "  INAKTIV") end
+  if request then return request.kind=="dep" and "CREDITING WIN" or "PLACING BET" end
+  if S.spin then return S.auto and "AUTO PLAY" or "SPINNING" end
+  if S.preview then return "LINE "..S.preview..(S.preview<=g.lines and "  ACTIVE" or "  INACTIVE") end
   if S.msg~="" then return S.msg end
   local h=S.hit and g.hits[S.hit]
   if h then
-    local kind=h.kind=="bonus" and "BONUS" or h.kind=="scatter" and "+10 FREI" or "LINIE "..h.kind
-    return kind.."  "..h.n.."X "..names[h.sym].."  +"..money(h.value)
+    local kind=h.kind=="bonus" and "BONUS" or h.kind=="scatter" and "+10 FREE" or "LINE "..h.kind
+    return kind.." "..h.n.."X "..names[h.sym].." +$"..money(h.value)
   end
-  if g.free>0 then return "BONUS  "..names[g.special].."  /  "..g.free.." FREI" end
-  if g.pot>0 then return "GEWINN NEHMEN ODER RISIKO" end
-  return "3 PAPYRUS  =  10 FREISPIELE"
+  if g.free>0 then return "BONUS  "..names[g.special].."  /  "..g.free.." FREE" end
+  if g.special and g.pot>0 then return "FREE SPINS COMPLETE" end
+  if S.auto then return "AUTO PLAY" end
+  if g.pot>0 then return "COLLECT OR PLAY THE LADDER" end
+  return "3 PAPYRUS  =  10 FREE SPINS"
 end
 local function playPage()
   local g=S.game
   header()
   drawTiles()
   box(0,120,W,1,"2")
-  wide(34,123,"EINSATZ "..cost(g),"0",65)
+  local bonus=g.special and (g.free>0 or g.pot>0)
+  local busy=request or S.spin or S.flow
+  wide(34,123,bonus and "FREE SPIN" or "BET $"..cost(g),"0",65)
   box(68,123,1,7,"4")
   wide(155,123,statusLine(),S.spin and "b" or "1",168)
-  button(2,132,30,21,"INFO","blue","info")
-  if request or S.spin then
-    stepper(34,54,"LINIEN",g.lines,"lines",true)
-    stepper(90,58,"PRO LINIE",cfg.stakes[g.stake],"stake",true)
-    soundButton(150)
-    button(177,132,63,21,"...","dark",nil,2)
-  elseif g.free>0 then
-    label(91,134,"BONUS  /  "..names[g.special],"8")
-    wide(91,143,g.free.." FREISPIELE","1",110)
-    soundButton(150)
-    button(177,132,63,21,"FREI","jade","spin",2)
-  elseif g.pot>0 and g.steps>=5 then
-    label(74,140,"HOECHSTE STUFE","1")
-    button(123,132,89,21,"NEHMEN","gold","take",2)
-    soundButton(215)
-  elseif g.pot>0 then
-    button(35,132,85,21,"LEITER","red","ladder",2)
-    button(123,132,89,21,"NEHMEN","gold","take",2)
+  button(2,132,28,21,"INFO",(busy or S.auto) and "dark" or "blue","info")
+  if bonus and (busy or g.free>0) then
+    wide(80,133,"BONUS / "..names[g.special],"8",96)
+    wide(80,143,g.free.." LEFT","1",94)
+    soundButton(132)
+    if S.auto then
+      button(159,132,35,21,"STOP","red","stop")
+      wide(218,138,"BONUS","8",42)
+    else
+      wide(199,138,g.free>0 and "FREE SPINS" or "AUTO PAY","8",80,2)
+    end
+  elseif not busy and not S.auto and g.pot>0 then
+    if bonus or g.steps>=5 then
+      wide(76,139,bonus and "BONUS WIN" or "TOP RUNG","1",83)
+    else
+      button(33,132,87,21,"LADDER",S.bright and "gold" or "red","ladder",2)
+    end
+    button(123,132,89,21,"COLLECT",S.bright and "blue" or "gold","take",2)
     soundButton(215)
   else
-    stepper(34,54,"LINIEN",g.lines,"lines")
-    stepper(90,58,"PRO LINIE",cfg.stakes[g.stake],"stake")
-    soundButton(150)
-    button(177,132,63,21,"START","gold","spin",2)
+    stepper(32,44,"LINES",g.lines,"lines",busy or S.auto)
+    stepper(78,52,"PER LINE",cfg.stakes[g.stake],"stake",busy or S.auto)
+    soundButton(132)
+    if S.auto then button(159,132,35,21,"STOP","red","stop")
+    elseif busy then button(159,132,35,21,"AUTO","dark")
+    else button(159,132,35,21,"AUTO","blue","auto") end
+    if busy or S.auto then button(196,132,44,21,"...","dark",nil,2)
+    else button(196,132,44,21,"START",S.bright and "lime" or "green","spin",2) end
   end
 end
 local function helpPage()
   local page=S.help
-  for i,title in ipairs({"GEWINNE","LINIEN","REGELN"}) do
+  for i,title in ipairs({"PAYOUTS","LINES","RULES"}) do
     button(2+(i-1)*58,2,56,17,title,i==page and "gold" or "blue","page"..i)
   end
-  button(176,2,64,17,"ZURUECK","jade","back")
+  button(176,2,64,17,"BACK","jade","back")
   if page==1 then
     local cols={48,91,129,169,211}
     for i,t in ipairs({"SYMBOL","2X","3X","4X","5X"}) do wide(cols[i],23,t,"8",42) end
@@ -597,8 +650,8 @@ local function helpPage()
       wide(cols[1],y-1,names[i],c,48)
       for j=1,4 do wide(cols[j+1],y-1,pay[i][j]==0 and "-" or pay[i][j],c,35) end
     end
-    showMessage("FAKTOR X EINSATZ PRO LINIE",138,"8")
-    showMessage("PAPYRUS X GESAMTEINSATZ",148,"1")
+    showMessage("MULTIPLIER X LINE BET",138,"8")
+    showMessage("PAPYRUS X TOTAL BET",148,"1")
   elseif page==2 then
     for i=1,9 do
       local x=3+(i-1)%3*80
@@ -611,44 +664,59 @@ local function helpPage()
         end
       end
     end
-    showMessage("AKTIV  1 - "..S.game.lines.."   /   VON LINKS NACH RECHTS",145,"1")
+    showMessage("ACTIVE  1 - "..S.game.lines.."   /   LEFT TO RIGHT",145,"1")
   else
     local rules={
-      "GLEICHE SYMBOLE AB DER ERSTEN WALZE.",
-      "JE LINIE ZAEHLT DER BESTE TREFFER.",
-      "PAPYRUS ERSETZT NORMALE SYMBOLE.",
-      "MINDESTENS EIN ECHTES SYMBOL PRO LINIE.",
-      "3 BIS 5 PAPYRUS ZAHLEN UEBERALL UND GEBEN",
-      "10 FREISPIELE. WEITERE SERIEN SIND MOEGLICH.",
-      "DAS BONUSSYMBOL FUELLT TREFFERWALZEN",
-      "AUCH MIT LUECKEN UND ZAHLT EXTRA AUF ALLEN",
-      "AKTIVEN LINIEN. KEIN JOKER FUER DEN BONUS.",
-      "LEITER  /  JE STUFE 50% DOPPELT ODER NULL.",
-      "NACH 5 ERFOLGEN WIRD DER GEWINN GEBUCHT.",
-      "DISKETTE ENTNEHMEN ZUM ABMELDEN."
+      "MATCH FROM THE LEFT. BEST WIN PER LINE.",
+      "PAPYRUS IS WILD. NEED ONE REAL SYMBOL.",
+      "LINES X LINE BET = TOTAL. MAX $200.",
+      "AUTO PLAYS AND COLLECTS UNTIL STOP.",
+      "3 OR MORE PAPYRUS ANYWHERE PAY EXTRA",
+      "AND ADD 10 AUTOMATIC FREE SPINS.",
+      "BONUS SYMBOLS PAY EVEN WITH GAPS.",
+      "ALL ACTIVE LINES PAY. NO BONUS WILDS.",
+      "FREE SPIN WINS GO TO YOUR BALANCE.",
+      "LADDER / 50% DOUBLE OR 50% ZERO.",
+      "LIGHTS DO NOT AFFECT YOUR CHANCES.",
+      "REMOVE YOUR DISK TO SIGN OUT."
     }
     for i,t in ipairs(rules) do showMessage(t,25+(i-1)*11,i<=4 and "0" or i<=6 and "1" or i<=9 and "8" or "6") end
   end
 end
 local function ladderPage()
-  local g=S.game
+  local l=S.ladder
   sprite("sky",0,0)
-  panel(43,3,156,123)
-  label(121,10,"RISIKOLEITER","1",2)
-  label(121,25,"50% DOPPELT  /  50% NULL","0")
-  box(64,36,3,82,"3") box(175,36,3,82,"3")
-  for i=0,5 do
-    local y=104-14*i
-    local active=g.steps==i
-    local value=g.pot*2^(i-g.steps)
-    box(57,y,128,12,active and "2" or i<g.steps and "a" or "d")
-    rim(57,y,128,12,active and "1" or i<g.steps and "8" or "c")
-    wide(79,y+3,"X"..money(2^i),active and "f" or "8",29)
-    wide(132,y+3,money(value),active and "f" or "0",70)
-    if active then label(174,y+4,"<","f") end
+  panel(42,1,158,127)
+  wide(121,5,"RISK LADDER","1",148,2)
+  local msg="50% DOUBLE  /  50% ZERO"
+  if l.result then msg=l.win and "DOUBLED" or "LOST  /  $0"
+  elseif l.ticks then msg="ROLLING" end
+  wide(121,17,msg,l.result and (l.win and "8" or "6") or "0",146)
+  box(64,28,3,95,"3") box(175,28,3,95,"3")
+  local target=l.up and l.step+1 or -1
+  for i=-1,5 do
+    local y=97-14*i
+    local held=l.step==i and not l.result
+    local lit=target==i
+    local value=i<0 and 0 or l.base*2^i
+    local edge,fill,ink="c","d","0"
+    if i<0 then edge,fill,ink="5","4","0"
+    elseif i<l.step then edge,fill="a","e" end
+    if held then edge,fill,ink="1","2","f" end
+    if lit then
+      edge,fill,ink="0",i<0 and "5" or "8",i<0 and "0" or "f"
+    end
+    box(57,y,128,12,fill)
+    box(57,y,3,12,edge) box(182,y,3,12,edge)
+    wide(80,y+3,i<0 and "LOSE" or "X"..money(2^i),ink,32)
+    wide(132,y+1,"$"..money(value),ink,70,2)
+    if lit then label(49,y+4,">",edge) label(193,y+4,"<",edge) end
+    if held then label(175,y+4,"<","f") end
   end
-  button(4,131,112,22,"NEHMEN","jade","take",2)
-  button(126,131,112,22,"RISIKO","red","risk",2)
+  local waiting=not l.ticks and not l.result
+  button(3,131,102,22,"COLLECT",waiting and "jade" or "dark","take",2)
+  soundButton(108)
+  button(136,131,103,22,"RISK",waiting and "red" or "dark","risk",2)
 end
 local function draw()
   if not mon then return end
@@ -690,7 +758,7 @@ local function configure()
   mon=peripheral.getType(cfg.monitor)=="monitor" and peripheral.wrap(cfg.monitor) or nil
   speaker,drive=nil,nil
   if not mon or not mon.isColor() then
-    mon=nil problem="ADVANCED MONITOR AN TOP FEHLT"
+    mon=nil problem="CONNECT ADVANCED MONITOR ON TOP"
   else
     if mon.getTextScale()~=.5 then mon.setTextScale(.5) end
     local w,h=mon.getSize()
@@ -698,7 +766,7 @@ local function configure()
     if dx<0 or dy<0 then
       mon.setBackgroundColor(32768) mon.clear() mon.setCursorPos(1,1)
       mon.write("6 x 4 Advanced Monitor")
-      problem="MONITOR ZU KLEIN  "..w.." X "..h
+      problem="MONITOR TOO SMALL  "..w.." X "..h
       mon=nil
     else
       for i,color in ipairs(palette) do
@@ -709,24 +777,24 @@ local function configure()
       oldRows={}
     end
   end
-  if not wire or not wire.getNamesRemote then problem=problem or "KABELMODEM RECHTS FEHLT"
+  if not wire or not wire.getNamesRemote then problem=problem or "CONNECT WIRED MODEM ON RIGHT"
   else
     local devices=wire.getNamesRemote()
     table.sort(devices)
     for _,name in ipairs(devices) do
       local kind=wire.getTypeRemote(name)
       if kind=="drive" and (not cfg.drive or cfg.drive==name) then
-        if drive then problem=problem or "LAUFWERK IN CFG WAEHLEN" else drive=name end
+        if drive then problem=problem or "SELECT DRIVE IN CONFIG" else drive=name end
       elseif kind=="speaker" and (not cfg.speaker or cfg.speaker==name) then
         speaker=speaker or name
       end
     end
-    if not drive then problem=problem or "LAUFWERK FEHLT" end
+    if not drive then problem=problem or "DRIVE NOT FOUND" end
   end
-  if not left then problem=problem or "BANKMODEM LINKS FEHLT"
+  if not left then problem=problem or "CONNECT BANK MODEM ON LEFT"
   elseif not rednet.isOpen(cfg.bankSide) then rednet.open(cfg.bankSide) end
   if problem then terminal(problem)
-  else terminal("top  /  "..drive.."  /  "..(speaker or "Ton aus").."  /  Bank "..cfg.bank) end
+  else terminal("top  /  "..drive.."  /  "..(speaker or "Sound off").."  /  Bank "..cfg.bank) end
 end
 local function diskId()
   if not drive or not wire or problem then return nil end
@@ -746,13 +814,13 @@ local function sync(force)
     invalid=ok and present==true
   end
   if force or S.id~=id or invalid~=(S.invalid or false) then
-    reset(id,invalid and "BANKDISKETTE ERFORDERLICH" or "")
+    reset(id,invalid and "BANK DISK REQUIRED" or "")
     S.invalid=invalid
     if id then
       local entry=record(id)
       if entry and (entry.phase=="wit" or entry.phase=="dep") and not request then
-        S.msg="BUCHUNG OFFEN"
-        terminal("Bankprotokoll pruefen. Disk "..id..", "..entry.phase)
+        S.msg="PENDING PAYMENT"
+        terminal("Check the bank log. Disk "..id..", "..entry.phase)
       end
       note("harp",14)
     end
@@ -760,14 +828,27 @@ local function sync(force)
   end
   return false
 end
+local function stopAuto()
+  S.auto=nil
+  -- A paid series can stop at any point. Earned bonus rounds stay queued.
+  if not S.game or not S.game.special then S.flow=nil end
+end
+local function limitStake(g)
+  while g.stake>1 and cost(g)>cfg.maxBet do g.stake=g.stake-1 end
+end
 local function beginBank(kind,value,g)
   if request or blocked or not S.id or sync(false) then return end
+  if kind=="wit" and (value>cfg.maxBet or value~=cost(g)) then
+    stopAuto() S.msg="MAX BET $"..cfg.maxBet
+    return
+  end
   -- rednet.send uses every open modem. Never leak a PIN to the wired bus.
-  if not rednet.isOpen(cfg.bankSide) then S.msg="BANKMODEM PRUEFEN" return end
+  if not rednet.isOpen(cfg.bankSide) then stopAuto() S.msg="CHECK BANK MODEM" return end
   for _,side in ipairs(peripheral.getNames()) do
     if side~=cfg.bankSide and rednet.isOpen(side) then
-      S.msg="NUR REDNET LINKS"
-      terminal("Weiteres Rednet-Modem offen: "..side)
+      stopAuto()
+      S.msg="LEFT REDNET ONLY"
+      terminal("Another Rednet modem is open: "..side)
       return
     end
   end
@@ -782,8 +863,8 @@ local function beginBank(kind,value,g)
   S.msg=""
   local ok,sent=pcall(rednet.send,cfg.bank,msg,cfg.protocol)
   if not ok or not sent then
-    blocked="BANKVERBINDUNG PRUEFEN"
-    terminal("Senden fehlgeschlagen. Disk "..S.id.." / "..kind..". Bankstatus pruefen.")
+    blocked="CHECK BANK CONNECTION"
+    terminal("Send failed. Disk "..S.id.." / "..kind..". Check bank status.")
     reset(nil)
   end
 end
@@ -814,6 +895,12 @@ local function animate(g)
   note("basedrum",12)
   actionTimer=os.startTimer(.08)
 end
+local function queueRound(delay)
+  local g=S.game
+  if S.auto or g.free>0 or (g.special and g.pot>0) then
+    S.flow=os.startTimer(delay)
+  end
+end
 local function spinFrame()
   local spin=S.spin
   spin.tick=spin.tick+1
@@ -832,14 +919,16 @@ local function spinFrame()
   S.spin,actionTimer=nil,nil
   local g=S.game
   highlight()
+  local pause=g.trigger and 2.4 or (g.amount>0 and min(5,1.6*#g.hits) or .8)
+  queueRound(pause)
   if g.trigger then
-    S.msg="+10 FREISPIELE  /  "..names[g.special]
+    S.msg="+10 FREE SPINS  /  "..names[g.special]
     melody({5,9,12,17,21,24,21,24},"bell")
     actionTimer=os.startTimer(2)
   elseif g.amount>0 then
     melody(g.amount>=cost(g)*10 and {5,9,12,17,21,24} or {9,12,17},"pling")
   else
-    if g.free==0 and g.pot==0 then S.msg="KEIN TREFFER" end
+    if g.free==0 and g.pot==0 then S.msg="NO WIN" end
     note("bass",4,.7)
   end
 end
@@ -847,6 +936,7 @@ local function collect()
   local g=S.game
   if g.pot<=0 or g.free>0 then return end
   S.ladder,S.preview,S.hit,cycleTimer,actionTimer=nil,nil,nil,nil,nil
+  S.flow=nil
   beginBank("dep",g.pot,g)
 end
 local function reply(sender,msg,protocol)
@@ -867,24 +957,26 @@ local function reply(sender,msg,protocol)
     return true
   end
   if not msg[2] then
+    stopAuto()
     if q.kind=="bal" then
       S.pin=""
-      S.msg=msg[3]=="Incorrect pin" and "PIN FALSCH" or "KARTE ABGELEHNT"
+      S.msg=msg[3]=="Incorrect pin" and "WRONG PIN" or "CARD DECLINED"
     elseif q.kind=="wit" then
-      S.msg="EINSATZ ABGELEHNT"
+      S.msg="BET DECLINED"
     else
-      S.msg="GUTSCHRIFT ABGELEHNT"
+      S.msg="CREDIT DECLINED"
     end
     note("bass",3)
   elseif q.kind=="bal" then
     local r=record(q.id)
     if r and (r.phase=="wit" or r.phase=="dep") then
-      S.pin="" S.msg="BUCHUNG OFFEN"
-      terminal("Zuerst Bankprotokoll pruefen. Disk "..q.id)
+      S.pin="" S.msg="PENDING PAYMENT"
+      terminal("Check the bank log first. Disk "..q.id)
       return true
     end
     S.balance=value
     S.game=r and r.phase=="play" and r.game or fresh()
+    queueRound(1.6)
     S.msg=""
     highlight()
     melody({9,14,18})
@@ -893,8 +985,12 @@ local function reply(sender,msg,protocol)
     animate(q.game)
   else
     S.balance=value
-    S.msg="GUTGESCHRIEBEN  +"..money(q.game.pot)
+    S.msg="CREDITED  +$"..money(q.game.pot)
     S.game.pot,S.game.steps,S.game.hits=0,0,{}
+    S.game.special,S.game.trigger=nil,nil
+    -- Old paid bonuses retain their original terms until settlement.
+    limitStake(S.game)
+    queueRound(1.1)
     S.guard=os.startTimer(.55)
     melody({12,16,19,24},"bell")
   end
@@ -907,34 +1003,61 @@ local function spin()
     keep(S.id,nextGame)
     animate(nextGame)
   elseif g.pot==0 and not S.guard then
-    if S.balance<cost(g) then S.msg="ZU WENIG GUTHABEN" note("bass",3) return end
+    if cost(g)>cfg.maxBet then stopAuto() S.msg="MAX BET $"..cfg.maxBet return end
+    if S.balance<cost(g) then stopAuto() S.msg="LOW BALANCE" note("bass",3) return end
     beginBank("wit",cost(g),outcome(g,roll()))
   end
 end
+-- Only the single draw on RISK affects the money. Store it before any
+-- animation, so removing the disk cannot roll back a lost step.
 local function gamble()
-  local g=S.game
-  if not S.ladder or g.pot<=0 or g.free>0 or g.steps>=5 or S.rolling then return end
-  if math.random(2)==1 then
-    g.pot,g.steps=g.pot*2,g.steps+1
-    keep(S.id,g)
-    S.rolling=true
-    melody({11+g.steps,15+g.steps,19+g.steps},"bell")
-    actionTimer=os.startTimer(.5)
+  local g,l=S.game,S.ladder
+  if not l or l.ticks or l.result or g.pot<=0 or g.free>0 or g.special or g.steps>=5 then return end
+  l.win=math.random(2)==1
+  if l.win then g.pot,g.steps=g.pot*2,g.steps+1
   else
     g.pot,g.steps,g.hits=0,0,{}
-    keep(S.id,g)
-    S.ladder=false
-    S.guard=os.startTimer(.55)
-    S.msg="LEITER  /  GEWINN VERLOREN"
-    melody({12,7,3},"bass")
+    limitStake(g)
   end
+  keep(S.id,g)
+  l.ticks=6
+  l.timer=os.startTimer(.1)
+end
+local function ladderTick()
+  local l=S.ladder
+  if l.result then
+    if not l.win then
+      S.ladder=nil
+      S.guard=os.startTimer(.55)
+      S.msg="LADDER / WIN LOST"
+    elseif S.game.steps==5 then collect()
+    else
+      l.step,l.result,l.win,l.up=S.game.steps,nil,nil,true
+      l.timer=os.startTimer(.45)
+      note("harp",18,.55)
+    end
+    return
+  end
+  if l.ticks==1 then
+    l.result,l.up,l.ticks=true,l.win,nil
+    l.timer=os.startTimer(1.05)
+    if l.win then melody({11+l.step,15+l.step,19+l.step},"bell")
+    else melody({12,7,3},"bass") end
+    return
+  end
+  l.up=not l.up
+  note("harp",l.up and 18 or 6,l.ticks and .95 or .55)
+  if l.ticks then l.ticks=l.ticks-1 end
+  l.timer=os.startTimer(l.ticks and (.12+(5-l.ticks)*.035) or .45)
 end
 local function input(action)
-  if not action or request or blocked or problem or not S.id then return end
+  if not action or blocked or problem or not S.id then return end
+  if action=="stop" and S.auto then stopAuto() return end
+  if request then return end
   if not S.balance then
     if action=="<" then S.pin=sub(S.pin,1,-2) S.msg=""
     elseif action=="OK" then
-      if #S.pin==cfg.pinDigits then beginBank("bal") else S.msg="5 ZIFFERN" end
+      if #S.pin==cfg.pinDigits then beginBank("bal") else S.msg="ENTER 5 DIGITS" end
     elseif action:match("^%d$") and #S.pin<cfg.pinDigits then
       S.pin=S.pin..action S.msg="" note("harp",12,.5)
     end
@@ -942,12 +1065,19 @@ local function input(action)
   end
   if action=="sound" then
     muted=not muted
-    if not speaker then S.msg="SPEAKER FEHLT" end
+    if not speaker then S.msg="NO SPEAKER" end
     note("harp",14)
     return
   end
-  if S.spin or S.rolling or (action=="spin" and S.guard) then return end
+  if S.spin or S.auto or S.flow then return end
+  if (action=="spin" or action=="auto") and S.guard then return end
   local g=S.game
+  if S.ladder then
+    if not S.ladder.ticks and not S.ladder.result then
+      if action=="risk" then gamble() elseif action=="take" then collect() end
+    end
+    return
+  end
   local preview=tonumber(action:match("^show(%d)$"))
   if preview then
     S.preview,S.hit,cycleTimer=preview,nil,os.startTimer(2.4)
@@ -957,37 +1087,50 @@ local function input(action)
   if action=="info" then S.help=1
   elseif action:match("^page") then S.help=tonumber(sub(action,-1))
   elseif action=="back" then S.help=nil highlight()
-  elseif action=="spin" then spin()
+  elseif action=="auto" and g.pot==0 and g.free==0 then
+    S.auto=true
+    spin()
+  elseif action=="spin" and g.free==0 then spin()
   elseif action=="take" then collect()
-  elseif action=="ladder" and g.pot>0 and g.free==0 then
+  elseif action=="ladder" and g.pot>0 and g.free==0 and not g.special then
     if g.steps>=5 then collect() return end
-    S.preview,S.hit,cycleTimer,S.ladder=nil,nil,nil,true
-    melody({12,16,19})
-  elseif action=="risk" then gamble()
+    S.preview,S.hit,cycleTimer=nil,nil,nil
+    noteTimer,tune=nil,nil
+    S.ladder={step=g.steps,base=g.pot/2^g.steps,up=true,timer=os.startTimer(.45)}
+    note("harp",18,.55)
   elseif g.pot==0 and g.free==0 then
     local d=sub(action,-1)=="+" and 1 or -1
     if sub(action,1,5)=="lines" then
       g.lines=max(1,min(9,g.lines+d))
+      limitStake(g)
       S.preview,S.hit,cycleTimer=g.lines,nil,os.startTimer(1.4)
     elseif sub(action,1,5)=="stake" then
-      g.stake=max(1,min(#cfg.stakes,g.stake+d))
+      local nextStake=max(1,min(#cfg.stakes,g.stake+d))
+      S.preview,cycleTimer=nil,nil
+      if g.lines*cfg.stakes[nextStake]>cfg.maxBet or (nextStake==g.stake and d==1) then
+        S.msg="MAX $"..cfg.maxBet.." / SPIN"
+      else g.stake=nextStake end
     end
     note("harp",12,.55)
   end
 end
 local function timed(id)
   if request and id==request.timeout then
-    blocked="BANK ANTWORTET NICHT"
-    terminal("Zeitlimit. Disk "..request.id.." / "..request.kind..". Keine Wiederholung.")
-    terminal("Verbindung und Bankprotokoll pruefen.")
+    blocked="BANK NOT RESPONDING"
+    terminal("Timeout. Disk "..request.id.." / "..request.kind..". No automatic retry.")
+    terminal("Check connection and bank log.")
     reset(nil)
+  elseif id==S.flow then
+    S.flow=nil
+    if request or not S.balance or S.spin or blocked or problem then return false end
+    if S.game.free>0 then spin()
+    elseif S.game.pot>0 and (S.game.special or S.auto) then collect()
+    elseif S.auto then spin() end
+  elseif S.ladder and id==S.ladder.timer then
+    ladderTick()
   elseif id==actionTimer then
     actionTimer=nil
-    if S.spin then spinFrame()
-    elseif S.rolling then
-      S.rolling=nil
-      if S.game.steps==5 then collect() end
-    else S.msg="" end
+    if S.spin then spinFrame() else S.msg="" end
   elseif id==cycleTimer then
     cycleTimer=nil
     if S.preview then highlight()
@@ -1030,9 +1173,15 @@ local function run()
       if a==refreshTimer then
         refreshTimer=os.startTimer(.6)
         update=sync(false)
+        if S.balance and not (S.help or S.spin or S.ladder or S.auto or S.flow or request) then
+          S.bright=not S.bright
+          update=true
+        end
       else
         local changed=false
-        if a==actionTimer or a==cycleTimer then changed=sync(false) end
+        if a==actionTimer or a==cycleTimer or a==S.flow or (S.ladder and S.ladder.timer==a) then
+          changed=sync(false)
+        end
         update=timed(a) or changed
       end
     elseif ev=="monitor_touch" and a==cfg.monitor and mon then
