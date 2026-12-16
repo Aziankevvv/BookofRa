@@ -245,9 +245,16 @@ do
 end
 
 
+-- One calculation for the banked win and the amounts in Info / Payouts.
+-- Regular matches pay per line. Scatters and expansions use the total bet.
+local function payout(sym,n,count,unit,expanded)
+  local stake=(sym==10 or expanded) and count*unit or unit
+  return pay[sym][n-1]*stake
+end
 local function calculate(grid,count,unit,special)
   local hits,total,papers,expanded={},0,{},{}
-  local function add(kind,n,sym,value,fields)
+  local function add(kind,n,sym,fields)
+    local value=payout(sym,n,count,unit,kind=="bonus")
     if value<=0 then return end
     total=total+value
     hits[#hits+1]={kind=kind,n=n,sym=sym,value=value,fields=fields}
@@ -265,7 +272,7 @@ local function calculate(grid,count,unit,special)
         if a~=target and (a~=10 or target==special) then break end
         n=n+1
       end
-      if n>=2 then add(i,n,target,pay[target][n-1]*unit) end
+      if n>=2 then add(i,n,target) end
     end
   end
   for x=1,5 do
@@ -276,9 +283,9 @@ local function calculate(grid,count,unit,special)
     end
   end
   local trigger=#papers>=3
-  if trigger then add("scatter",#papers,10,pay[10][#papers-1]*count*unit,papers) end
+  if trigger then add("scatter",#papers,10,papers) end
   if #expanded>=2 then
-    add("bonus",#expanded,special,pay[special][#expanded-1]*count*unit,expanded)
+    add("bonus",#expanded,special,expanded)
   end
   return total,hits,trigger
 end
@@ -847,18 +854,33 @@ local function helpPage()
   end
   button(194,2,46,17,"BACK","jade","back")
   if page==1 then
-    local cols={48,91,129,169,211}
-    for i,t in ipairs({"SYMBOL","2X","3X","4X","5X"}) do wide(cols[i],23,t,"8",42) end
-    for i=1,10 do
+    local g,bonus=S.game,S.bonusTable
+    local unit=cfg.stakes[g.stake]
+    local cols={44,86,125,166,212}
+    for i,t in ipairs({"SYMBOL","2 HITS","3 HITS","4 HITS","5 HITS"}) do
+      wide(cols[i],23,t,"8",42)
+    end
+    for i=1,(bonus and 9 or 10) do
       local y=35+(i-1)*10
       if i%2==1 then box(5,y-2,232,9,"e") end
-      local c=i==10 and "1" or "0"
+      local c=i==10 and "1" or bonus and "8" or "0"
       mini(i,7,y-3)
       wide(cols[1],y-1,names[i],c,48)
-      for j=1,4 do wide(cols[j+1],y-1,pay[i][j]==0 and "-" or pay[i][j],c,35) end
+      for n=2,5 do
+        local amount=payout(i,n,g.lines,unit,bonus)
+        wide(cols[n],y-1,amount==0 and "-" or "$"..money(amount),c,41)
+      end
     end
-    showMessage("MULTIPLIER X LINE BET",138,"8")
-    showMessage("PAPYRUS X TOTAL BET",148,"1")
+    local lineCount=g.lines..(g.lines==1 and " LINE" or " LINES")
+    if bonus then
+      wide(121,124,"EXTRA WIN FOR EXPANDING SYMBOL","1",230)
+      wide(83,136,lineCount.." / BET $"..cost(g),"0",160)
+      wide(83,146,"FREE SPINS ONLY","8",160)
+    else
+      wide(83,136,"$"..unit.." PER LINE / "..lineCount,"0",160)
+      wide(83,146,"PAPYRUS / TOTAL BET $"..cost(g),"1",160)
+    end
+    button(166,134,74,20,bonus and "LINE WINS" or "BONUS",bonus and "blue" or "jade","payMode")
   elseif page==2 then
     for i=1,9 do
       local x=3+(i-1)%3*80
@@ -1348,8 +1370,9 @@ local function input(action)
     return
   end
   S.msg,actionTimer="",nil
-  if action=="info" then S.help=1
-  elseif action:match("^page") then S.help=tonumber(sub(action,-1))
+  if action=="info" then S.help,S.bonusTable=1,false
+  elseif action=="payMode" and S.help==1 then S.bonusTable=not S.bonusTable
+  elseif action:match("^page") then S.help,S.bonusTable=tonumber(sub(action,-1)),false
   elseif action=="back" then S.help=nil highlight()
   elseif action=="auto" and g.pot==0 and g.free==0 then
     S.auto=true
