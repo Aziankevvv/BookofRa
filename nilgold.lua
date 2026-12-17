@@ -390,15 +390,25 @@ local art={
   sky=unpackArt(242, [==[~fLf!b~f)f0f!b2f!b~f{f!b4fHf!b[f!b~f"f!bLf+f!b5f!b~f~f4f8f!1bf!b0f!bLf!bEf!bRf~fFf!14f!bxfgf!b~f.f!b]f~fKf!b~f*f#f$e/f%e%f(eIf%eNf$e!f!bBf#e&f!e+f"e/f!e)f!e'f!e-fCf!b#f!1Qf%e"f$e0f%e!1)f&ePf&e"f#e'f$e!f'e#f"e!f!e)f#e(f'f'eWf%e!f!b!f'e+f&e&f%e4f(e!f!e3f'e#f!e1f%e!bBf$e!b!f'e~eWe!1Fe!0Ue-e!0~eoe#0Te,e#0ue!b*e!ble!0;e!b9e-e!0~ePe!1%e!1oe5e!bce!bse!bde+e!bFe!b~e~e!b"eve!0Ge!bLe!bfeue#0,e!b-e!bJe!bte!e!1Pe!1Ce!0Ze!b~e"e~e4e!1We!1ge;e!1Je!bfe!b(e!b{e'e!b~efe!bee/e#f~e6e!bXe!b4e#f,e!b.e.e$f)e#f~e`e!b6e$f(e!1#f*e!1"e!1!e-e&f(e$fke!bve!b0e&f(e$f.e(e!1$e&f'e%f~eue&f'e%f.e-e'f&e&f(e!b~e:e!b!e!bNe'f&e&f-e,e!f!e"f!e#f%e"f!e"f!e!f~ese!f!e"f!e#f%e"f!e"f!e!f-e%e(f!e!f!e"f!e"f$e#f!e*f~eee(f!e!f!e"f!e"f"e!0!e#f!e*f&e$e"f!d"f!e"f!e!f"e!f!e#f#e"f!d"f!d*f!e%d1e(d&e*d0e&d"e#d%e!d#e$d3e%d!e#d-e$d0e"d"e&d#e"f!e"f!d"f!e!f"e!f!e#f!e"0"f!e"f!e*f%e#e"f!e'f!d!f#e!f!e"f"e#f!e!f!d(f!e"f?e!1&e$dJe(dMe#d/e$d"f!e'f!e!f#e!f!e"f!e!0#f!e!f!d(f!d"f$e"e"f!e"f!d"f!d"f!e"f$e"f!e"f!e!f"e*f!e"f9e'd)e!d(e&d%e&d5e!b"e!d1e%d%e$d/e'd&e!b"e!b"e"f!e"f!e"f!e"f!e"f$e"f!e"f!e!f"e*f!e"f#e!d"f!d"f!d'f!d"f#d%f#d(f!d#f!d"f%d!1od!bed"f!d"f!d'f!d"f#d%f#d(f!d#f!d"f"d"f!d"f!d"f!d"f!d"f!d#f"d%f"d%f!d"f!d!f!d#f!d"f{d!1]d"f!d"f!d"f!d"f!d"f!d#f"d%f"d%f!b"f!d!f!d#f!d"f!d!d#f"d"f"d"f!d"f!d"f"d%f"d$f!d"f"d"f"d"f!d"f~dYd!f!d#f"d"f"d"f!d"f!d"f"d%f"d$f!d"f"d"f"d"f!d"f!d#f"d#f!d%f!d#f"d#f"d,f"d#f!d"f~dWd"f!d#f"d#f!d%f!d#f"d#f"d,f"d#f!d!f!f"d"f!d#f!d*f!d#f!d%f!d*f"d!f!d!fid!1\d!b/d"f"d"f!d#f!d*f!d#f!d%f!d*f"d!f!d!f!d!b'f!d-f!d)f!d"f!d#f"d"f!d!fqd!1ad!f!d"f"d'f!d-f!d)f!d"f!d#f"d"f$d"f!d!f!d!f!d!f!d"f!d-f!d$f!d#f!d"f%d!f~dUd!f&d"f!d!f!d!f!d!f!d"f!d-f!d$f!d#f!d"f$d"d!f"d#f!d"f!d1f!d#f!d"f!d"f!d!f!d!f~d^d!f"d#f!d"f!d1f!d#f!d"f!d"f!d!f!d!f"d!d"f"d"f!d!f!d!f!d!f!d"f!d.f!d!f!d!f!d!f!d"f"d"f~d\d"f"d"f!d!f!d!f!d!f!d"f!d.f!d!f!d!f!d!f!d"f"d"f!d"f!d!f"d#f"d!f!d/f!d#f!d!f"d"f!d!f!d!f!d"f~dId!b-d!b"d"f!d!f"d#f"d!f!d/f!d#f!d!f!b!d"f!d!f!d!f!d"f!f!d"f"d"f!d!f!d!f!d$f!d.f!d!f!d!f!d"f"d"f!d!f~d4d!b!0Dd!f!d"f"d"f!d!f!d!f!d$f!d.f!1!f!d!f!d"f"d"f!d!f!d"f!d!f#d"f"d(f!d&f!d%f"d"f$d#f!d!f~d-d!1%d#0Bd!f!d"f!d!f#d"f"d(f!d&f!d%f"d"f$d#f!d!c!f!d"f#d!f!d!f!d&f!d)f!d$f!c!f!c!f"c!d!f!d"f!d!f!d#cTd'c9d#c,d!b!d!b%c#d!00d$c/d!f!d!f!c"f#c!f!d!f!d&f!d!f!d'f!d$f!d!f!d!f#d!f!d"f!d!f"d"f$d"f!c#f!d!f!d(f"d$f"d"f$c"f"d!f"d!f,d"c(d"c@d"cPd"c%d(c1d&c"d!f"d!f!d!c"f"c"d"f!d#f!d!f!d#f!c$f"d$f"d"f$d"f"c!f!f"d!f!d!f#d!f!d!f!d$f!d!f!d&f"c!f!c!f!d!f"d!f#d!f!d!f"d!f"d!f%d(c!d!1#c3d#c8d!c(d!2;d'c(d%c$d&c/d!f"d!f"d!f!d!f#c!f!c!f!c$f!c!f!c!f!d$f"d!f!d!f!d!f"c!f#c!f!d!f"d!f!f#c"f%c!f!c#f!c!f!c$f!c!f"c$f!c!f&c"f#c!f!c!f!c!f,c#1Qc12_c!f!c!f!c!f#c"f%c!f!c#f!c!f!c"f!c#f"c$f!c!f&c"f#c!f!c!f"c!f%c!f!c!f!c!f!c"f!c$f!c!f"c!f"c"f!c!f&c!f"c!f"c!f!c"f*c%1Mc72[c!f!c"f"c!f"c!f%c!f!c!f!c!f!c"f!c!f"c#f"c!f"c"f!c!f&c!f"c!f!c!c!f(c!f!c!f!c!f!c!f!c!f!c#f#c"f!c!f!c!f!c!f)c!f!c!f!c!f!c!f)c&1!4Ic.2!1.2Xc!f!c!f!c!f!c!f(c!f!c!f!c!f!c!f!c!f#c"f"c"f!c!f!c!f!c!f)c!f!c*c"f!c"f"c$f!c!f#c!f"c!f!c#f+c!f"c!f!c!f'c(1!4Gc'211'2Vc!f!c!f"c!f*c"f!c"f"c"f#c#f!c!f"c!f!c#f+c*c"f!c!f!c!f!c!f!c!4!f!c!f#c!f!c!f!c!f!c"f.c!f!c!f'c!1"2"3!2#4Ec&2+1!0+1&2Uc"f-c"f!c!f!c!f!c!f$c!f!4!f!c!f!c!f!c!f!c"f+c)c!f!c!f!c!f!c!f#c"f!c!f%c!f!c!f!c!f!c!f.c!f!c!f%c!1!3"2"3!2$4Bc&2&1/0&1&2Qc!f!c!f-c!f!c!f!c!f!c!f&c#f#c!f!c!f!c!f!c!f*c'c"7!f!7!f"7!f$c"f!c!f&c!f"c!f!c!f!c!7(c&7!f!7#c!1#2#3!2%4!7*c$71c%2%150%1%26c#7$c%7&c!1'c!f$c'7$c!f!c!f"c!f%c"7#f$c!f"c!f!c!f*c(c!f!c"f"c!f$c"f(c!f"c#f-c%7"c!1$2$3!2%4>c%2$190$1%2$c(7%c"7#c%7+c#1!c'7$c#7&c!f!7"f"c!f(c"f$c!f"c#f"c#7%c)c"f!c!f&c"f*c!f!c"f'c$7(c!1"3"2!3!4!3"4!2&4$7+c&7"c%7$2$1=0$1$2*c)7'c&7$c%1!c'7-c"f!c!f*c"f"c$7!f!7"f"c$7$c(7"f!7"f%7!4"f*7#f!7!f17!1%2%3!2'4:7$2$1?0$1$2B7&1!437"f!7"f+7!4"f$7#f!7!f)7(7!f"7!f&7#f+7!f"7!f+7%2!1&2%3!2(4,2,7$2#1C0#1$2@7(1!4'7+6!f"6!f,6#f%7!f"7!f)7'7!f!7!f(7#f-7"f/7!1#3!4"2%3!4!2)467$2#1E0#1$2>7!1#2"3!2$407!f!7!f.7#f'7"f)7(7"f(7#f-7"f.7!1'2'3!2)4*742D0#1$2<7!1"3"2"3!2%407"f.7#f'7"f)7(7!f)7#f-7!f.7!1'2(3!2*437#2#1,0>2"1#2<7!1#2#3!2&4/7!f/7#f'7!f*7'7!f*7!4"f/7!f,7!1#3$2(3!2*4%6-7$2#1I0#1$2:7!1$2$3!2%4.7!f07!4"f)7!f(7'7!f*7#f/7!f+7!1'2)3!2+407$2#1K0#1$287!1"3"2!3!4"3!4!2&4-7!f07#f)7!f(7)7(2#f42'7!1(2)3!2,4/7#2#1M0#1#2'702!1%2%3!2'4>7#f17%7!6+7#f'7!6"f"6#7"f$7#6"7!1$3!2!4!2!4!2&3!4#3!2,4,7!6$2"1-0@2"0"1$2/7!6%7!1&2%3!2(4,7"f$6!7"f(7#f#7&6(7'7&6#7!1#f!1'7#f#7#f(7!1)2+3!2-4,7#2#1O0#1#2"7"6$7*6"7!1#3#2"3!4#3!2)4"6)7#f#7#f%7#6#f17/7"1!4"f!1!4%6%f"7$f&7!1*2+3!2.4&2"6"7$2"1Q0"1$2'7&6%7!1'2&3!2*4)7%f"7$f!1&7!4"f'7&6$7.6#1#f"1!4!6$f!6#f!6(f"6!1&3$2!3!4"3!4#3!4#3!2/4)6#2#1L0<6!1'2(3!2*4%6$f!6#f!6(f$6#f16-6!1#2#f"4$f!6%f!6*f+2,3!204(6#2#1Q0#1#206!1$3"2!4!2(3!2+4"6$f!6%f!6*f"6#f06!2,6!1!3!2!4#f!2!4!f!4&f"6)f!6#f*2-3!204&6#2#1S0"122!1)2(3!2,4!f!6&f"6)f!1#f"6#f06+6!1$2#f!3!2!f!4$f!6"f!6#f!6"f!6$f!3!f#3%2"4#3!4!3!4$3!4"3!214%6#2#1S0#1#2-6!1)2)3!2,4!f!6$f!6"f!6#f!1"f!1$f!4!f"6#f06)6"1$2!3!4"f!3!f!4!f!43f!2!f(2.3!214%6#2#1S0#1#2,6!1%3%2'3!4!3!2+4!f!4!f!63f!4!f!6!4"f06(6!1#3#2!3%f!4!f!4!f!4"f!4,f!2!f!2"f&2/3!224$6#2"1U0"1#2+6!1*2+3!2)4"f!4!f!4!f!6"f!6,f!4!f!4%f06'6!1&2"3$f!2"f"4/f"3"f!3!f"2"4"2%3!4$3!4#3!4!3!224+6R0#1#2)6!1+2+3!2)4!f!4"f"4/f"4"f!4$f06&6!1'2"3#f!3!2!4"f!4!f!4+f!2!f!2!f!2!f(203!234)662L6!1%3#2!4"2$3!4&3!2,4"f!4!f!6+f!3!f!2!f!4!f"4#f06%6!1$3#2!3!4!3#f!4!f!2"f"4-f"2"f!2!f&213!244#2#1U0#1#2(6!1+2,3!2*4!f!4"f"4-f!4!2"f!4!f!4#f06$6!1(2#3!4#f!3!f"4!f!4$f!4#f!6$f!3!f#3"f#2!4!2/3!4!3!254"2#1?0!450#1#2'6!1,2,3!2)4!f!4!f"4!f!4$f!2#f!2$f!3!f#4"f!4"f06#6!1(2#3#f!3!f!3!f"4!f"4#f!4#f!1#f"2!f"2!f!2!f$223!264!2#1>0#440#1#2&6!1&3$2!4!2$3!4'3!4!3!2(4!f!4!f"4!f"4'f!3#f"3!f"4!f!4!f!4#f!2.6"6!1%3!2"4!2!4"3$f!4!f!2!f#4#f!4!f!4!f!4!f!2!f!2!f$2"f!2!f#233!26496!4&6%4>6!1-2.3!2'4!f!4!f!4!f#4#f!3!f!2!f!2!f!3!f!4!f!3!2"4"f!4$f!4&6!4'6!4!1*2#3$f!3!f!3!f$4!f!4"f!4!f!4"f"3!f#3!f!2!f!2!f#2%3!4$3!4!3"4%3!274&6!406#4$6&4/6!4-6!1-2/3!2'4!f!4!f!4!f"4!1!2!f!2"f!2!f!3"f"3!f"3!2!f!4!f!4%f!4$6#4&6!1*2$3$f#3!2"4!f!4!f!4!f"4!f"4!f!4"f)2!f43!284!1#0#4.0%4"0(4-0#4"0#1&2!1'3!4$2!4!2+3!4#3!2%4!f'4!1!f!2!f!2"f!2!f"3!f!3"f"3!2%4$f"4"2%4%2%3&2#3"4#f!4"3!2"4!f"4!f#4!f$4"f)2!f43!284!1"0%4&0!4%0'4!0)4$0!4&0%4!0#1"2!4"2!1/2/3!2%4!f&4!1!3!f"3!f!2!f!2!f$3"f!3!4!2&4#f*4$2*2%3$f#3!2!4!f!4!f!4!f$4!f"4"f!4!f$2!4#2"433!294!2'4$2#4#234"2#4$2'4$2#4!1/213!2*4!1!2!f!2!f!2"f"2$3"f!3!f!3!2%4$f+4#2*2%3$f#3!2!4!f!4!f*4!f!4!f(263!2A4!0&4!0:4"0)4!1$4!1(3&2!4!2$3!4)3!4"3!2)4!1"2!f!2!f"2!4"2%3!f!3!f!3!2%4$f+4#2#3"2!4#2"3!4#3$f$3!2!f(4!f%4!f!4&273!2r4!10223!2(4!1#3!f!3#2!f!2!4"3!4$3!f"3!2$4$f,4"2)2&3$f$3!2!f(4!f%4!f"4%2"3!4#3!4"3!4#3!4#3!4%3!2q4!11223!2'4!1$2!f$2!f!2(3!f"3!2$4$f-4!2(2&3!4#f%3!2)4"f(4$273!2p4!1)3"4!2!4%2(3!4(3!4!2&4!1*2"f+3!2&4#f-4!3"2!4$2#3!4!3!4$f%3!2*4"f)4!283!2o4!12233!2%4!1%3%2"f#3!4%3!4"3!2%4$f-4'2'3$f%3!2+4!f*4"3!4"3!4)3"4$3!4#3!2n4!12243!2#4!1+2!4!f,3!2%4$f-4'2%3!d!3$f&3!2)4"f+4-3!d*3!2m4!1)3%2!4#2,3!4#3!4$3!2"4!1,2"f-3!2$4$f%4!d%4!d!4%2!4#3%d$f!d$3!4!2)4"f,4!d(3'd'3!2P4!d+4!d%4!d)4!13223!d"3!2!4!1!d%3'2"f,3!4!2$4$f"4+d"f$2!d!3&d!4#f%d!3!2)4"f!d'4)d#3)d$3"4!2&4!d74!d-4)d#4/d$4!142!d+3!d!3/d(2"f-3!2!4!d!4!d!4#f+d"f%f)d$f&d!2'4"d"f%d"48d$3!2!d!4)d/4)d!4!d&4+d!41d"4!1*3!4$2!d!2)d!3!d!46d&2!d"f+3'd$f(d%f'f'd$f'd!2%4#d!4!f&d!4Id,41d!4?d!1$2!d%2!d!2Id!4%d!4!f"d!3!4"3!4"3)d$f&d'f*f$d$f1d"fPd%4~d4d"f3d$f#d*f-f!d$f1d"f~did"f3d1f.f!4#f1d"fPd%2~d4d"f3d!40f~f~fVfCf!4~fjf!4Ef8f+a"f#a,c!d#a)d-a!d.a#9"a*9(0)d#0/d#22a!9"a'9!a'c/d'a"f,a8f;f(a"f+a!d(a'dBa!2)9!1+0!d+0!d!0$1(9Ha!d#a(d&a"f)a;f-f!41f$a"f4a&c'a'9!a)d,a$2#1$2!150(1"2La"c0a"f%a/f!4/fFf!c,a$d-a"9>a%2)1!0&2&6"0)1!2$9\a"f!aDfDf!4%f[a%2-1!2!1!0*1(a"2Ca)9.a#f!4FfOf)9Ja#d!a&2;1&2VaOfTf#a$d&a$dCa%2,6,1&2SaTf-f!4Kf#c8a%d1a#251'2"a,94a"c"a$9&aYf_f'c'a!d*9(a!9*a.2!1.2=a&d&a!c!a_fDf!4?f=a#d"2$a!d#a(2#1,2"a&d!a+d$a&c+a=f!4FfgfDa&d+2#3$1$a+d"a&d1agfcf.d'a@d*2Mdcf[fQd,2,d%3Nd[fSf*d*c~d:dSfLf%d!f-d#a#d#9'd"c?d(3%d#2ed!f!dKfJf!d!f%d!f!d!fxd$9"d%c"d"9>d!f+d!f!dKfMf$d!f!d!f%aZd)2)d"2Cd)c&d!f)d"cMfOf"d"fVd)2hd!f(dOfSf'd!f&d!fFd$2nd!f%dRfUf"d!f"d!f&d!f.d$a<d*6^d!f!d!f"dUfXf!d!f&d!f3d*c3d,2&6Cd#c,d!f"d!f!dXfZf#c!f"d!fld#2;d'a#d!f!d!cZf\f!d!f"d!f'd(a4d!1'2)1*d(2OdRf*e_f!d!f&d&9&d%e&d#e(3!e!d#eBd!e(d#e'd#c(d#e!f!e[f$e2f(e#f$eAf<d&3,d%e&d!e#d#eJd"e#dafdf2d"e%d!e&d'3*d!e(3Ad#e$d'9!ddf=f,e>f*e$c"e)9(e'3@e!2!3)2#d.eGf)e7f5f0eDf;e&1-e"6$e*67e!d%9%cKf-e1f&f#ecf'aAe(3#6(33e$d&e"alfnf;e'2=e!16enfqf=e!6Reqf#f*eff&9=e,3%2'e#6'e'csfvf4e%2;e,3&e`f/e'f%f(e-f%eZf+e#3Reyf{f#e*1Oecf)e/f/f.eaf(6Ne_f#e%f$e3f~f"fRe~f"f~f%f$e!6Be%6tf*e$f!e~f'f:e%f)e~f'f"f&e~f!f'e#f!e'f2e~f!f(e#f.exf%e%f6euf.e&f~f~fKf'e$f&e~f~fPf~f~f7f(e7f~f~fVf?f$e~f~f3f~f~fVf~f~fVf~f~fVf~f~fVf~f~fVf~f~fVf~f~fVf~f~fVf~f~fVf~f~fVf]==]),
   logo=unpackArt(110, [==[~f0f~f0f~f0f~f0f!f!1$0~f$f$0!1!f#f#1'0*f!3$f"0#f"0"f$0"f#0&f%0$f%0#f#0%f%0$f!3*f'0#1#f%f(1$0%f!3!1!3#f"0#f"0"f!3"0!3"f"0!3%f"0#3"0"f"0#3"0"f"0!3%f"0"3"0"f!3!1!3%f$0(1%f$f!9$8.1!2#1!f#1"f"1"f!4"1!4"f"1!4%f"1#4"3"f"1#4"1"f"1!4%f"1"4!3$1!2.1$8!9$f&f#9&8&1!3!1!5!2!3"f#1"f"1#f"1#f"1&f"1#f"4"f"1#f"1"f"1&f"1"f!4"1!3!1!5!2!3&1&8#9&f(f'9$8!9!3!1!2!5!2!1!3!f"1!3!1!f"1#f"1#f"1&f"1!f$1"f"1#f"1"f"1&f"1#f#1!2!5!2!1!3!9$8'9(f'f!b#1"b'9!3!1#5!2!3!f"2!4!3#2#f"2#f"2&f"2!f"3"2"f"2#f"2"f"2&f"2#f"2!1#5!2!3'9"b#1!b'f)f"b&1"b!3!1!2#5!2!1!3"2!f!4#2#f"2#f"2#f!2"f"2!f"4"2"f"2#f"2"f"2#f!2"f"2#f#2#5!2!1!3"b&1"b)f+f&b#1!3!1#5!2!3!f"1"f!3"1#f"1#f"1"f"1"f"1#f"1"f"1#f"1"f"1"f"1"f"1"f"1!3!1#5!2!3#1&b+f*f!a#1&a!3!1!2!5!2!1!3!f"1"f!4"1"f$1"f&1"f!3%1!3"f!3%1!3"f&1"f%1!3!4!1!2!5!2!1!3&a#1!a*f,f"a&1!a!3!1!5!2!3"f"3#f"3"f$3"f&3"f!4%3!4"f!4%3!4"f&3"f%3!4!f!3!1!5!2!3!a&1"a,f.f&a#1!2!1#f"4#f"4"f$4"f&4#f%4$f%4#f&4"f%4#f!1!2#1&a.f0f&a!3!1!3=f#2<f!3!1!3&a0f2f#a"f!3<f"2#1"2;f!3"f#a2f>f43!2!1'8!1!233>fTf!2%1!2SfVf#2Uf]==]),
   s1=unpackArt(42, [==["fF4"f!4He!f!4!e'c!e!25e!2'c!e!f!4!e!c'e"2!e0d"e!2'e!c!e!f!4!e!c!e!a%e!2!1!21d!2!1%e!a!e!c!e!f!4!e!c'e!2!1"2/d!2!1!2'e!c!e!f!4!e!c'e!2!1!4"2-d!2!1!4!2'e!c!e!f!4!e!c&e!d!2!1!4!1"2%d!2%d!2!1!4!1!2!d&e!c!e!f!4'e"d!2!1"4!1"2#f!2!1!2#f!2!1"4!1!2"d'e!f!4&e#d!2!1"4!2!f$b!2!5!1$b!f!2!4!1!2#d&e!f!4%e$d!2!1!4!2"b#f!2!1!5!1!2#f"b!2!1!2$d%e!f!4$e%d!2!1!2!b&f!2!5!1&f!b"2%d$e!f!4#e&d!2!1!2!f"1$f!2!1!2$f"1!f"2&d#e!f!4"e'd"2!a!f$1#f!2#f#1"f!a!2'd"e!f!4"e'd"2!a!f#1!f"1#f"1!f"1!f!a!f!2'd"e!f!4"e(d!2!a"f"1!f!1$f"1!f"1!f!a!f!2'd"e!f!4"e(d!2!a$f"1%f"1#f!a!f!2'd"e!f!4"e(d!2!f!a&f"6'f!a!f!2'd"e!f!4"e)d!2!f!a"f!c'f!c"f!a!f!2(d"e!f!4"e)d!2"f!a"f"c#f"c"f!a"f!2(d"e!f!4#e)d!2"f!a)f!a"f!2(d#e!f!4$e)d!2-f!2(d$e!f!4%e)d!1+f!1(d%e!f!4&e&d!9"d"1'f"1"d!9%d&e!f!4'e#d!2"d!9!1"f"1!f!2!f"1"f!1!9"d!2"d'e!f!4!e!c&e"d!2"f!1!9$f!2!1!2$f!9!1!d!2"d&e!c!e!f!4!e!c'e"f"1"f#9!2!1!5!1!2#9"f"1!f'e!c!e!f!4!e!c&e"f!1!f!2$f!2!1#5!1!2#f!2"f!1"f%e!c!e!f!4!e!c!e!a%e!1#f$2!f!2!1!5!1!2!f$2#f!1!f#e!a!e!c!e!f!4!e!c&e)f#2!1#2)f%e!c!e!f!4!e'c,e!2+e'c!e!f!4He!fJf]==]),
+  m1=unpackArt(21, [==[%1!0*1!0$1%1"0'1"0%1%1+0%1%1+0%1%1+0%1%1+0%1&1*0%1&1)0&1%1+0%1$1-0$1*1!0*1]==]),
   s2=unpackArt(42, [==["fF4"f!4He!f!4!e'c,e!3+e'c!e!f!4!e!c*e'd!3!2!3&d*e!c!e!f!4!e!c!e!a'e$d$1!2!5!2!3#1#d'e!a!e!c!e!f!4!e!c(e$d$1!3!2"5!3$1#d(e!c!e!f!4!e!c'e$d#1!2!3!2#5!2!3!2#1#d'e!c!e!f!4!e!c&e$d"1"2"1!3!2"5!3"1"2"1#d&e!c!e!f!4'e$d"4"2$1!2!5!2!3#1"2"4#d'e!f!4&e$d!3"a"4$1!3!2!3$1"4"a!3#d&e!f!4%e%d!1"4"a#f"1!3!1#f!1"a"4!1$d%e!f!4$e%d!3!1$4#f$1#f!1$4!1!3$d$e!f!4#e&d!3!1!4!8"4+1"4!8!4!1!3%d#e!f!4"e'd!3!1"4"8!4"1$4#1!4"8"4!1!3&d"e!f!4"e'd!3!1$4!8!2!1!4!5"4"1!2!8#4"1!3&d"e!f!4"e'd"3!1!4!a"4#2!5!1$2"4!a"1"3&d"e!f!4"e(d!3"1!4"a!4"3!5#3"2"a!2"1!3'd"e!f!4"e(d"3"1"4!a"2!5$2!a!4!2"1"3'd"e!f!4"e)d"3"1"4"5!1"5!1!2!4#1"3(d"e!f!4"e*d"3"1!4'2!4"1"3)d"e!f!4#e*d"3"1&3!2"1"3)d#e!f!4$e+d"3'2"3*d$e!f!4%e,d&1"2*d%e!f!4&e$d&1*2%1#d&e!f!4'e#1&4*2%4#1&e!f!4!e!c$e#1'4+2%4#1#e!c!e!f!4!e!c$e!3!1!2!1#4!2$4(2"4!2"4#1!3#e!c!e!f!4!e!c$e#3!2$1!2$1!2!4$2$1!2!1$3#e!c!e!f!4!e!c!e!a$e"3!2$3!2$3!2$3!2$3!2"3#e!a!e!c!e!f!4!e!c&e#f33#f%e!c!e!f!4!e'c,e!3+e'c!e!f!4He!fJf]==]),
+  m2=unpackArt(21, [==[*1!0*1'1'0'1&1*0%1%1,0$1%1,0$1%1,0$1&1*0%1%1+0%1#1/0#1#1/0#1*1!0*1]==]),
   s3=unpackArt(42, [==["fF4"f!4He!f!4!e'c8e'c!e!f!4!e!c*e0d*e!c!e!f!4!e!c!e!a'e$d!0-d'e!a!e!c!e!f!4!e!c(e"d'0)d!1!d(e!c!e!f!4!e!c'e"d"0!f&0%d!2%1!2&e!c!e!f!4!e!c&e"d'f$0$d'1&e!c!e!f!4'e"d#f"1$f#0#d!2'1!2'e!f!4&e#d#f"1$f#0#d!2'1!2!d&e!f!4%e$d"1'f#0#d"2%1"2"d%e!f!4$e#d"1!d"2%f$0$d#2!1#2$d$e!f!4#e"d"1#2!d"0!f&0%d'2%d#e!f!4"e"d!1"2%d'0)d!2)d"e!f!4"e"d!1!2&d&04d"e!f!4"e!d!1!2'd&0$d!0/d"e!f!4"e"d!2'd&0!1$0"8$0)d"e!f!4"e!d!2(d!1#0"1#0&8$0'd"e!f!4"e!d!2'd"0#1"0!2!0$8!c%8#0%d"e!f!4"e!d!2'd!0"2"0"2$8!a"8"c%8!0!a$d"e!f!4#e!2'd#0"2!0#8!a"8"a"8#c$8!a"d#e!f!4$e'd&0!8!a"8"a"8$a!8$c!8!a$e!f!4%e&d&0"8"a"8$a"8$a!8#c#e!f!4&e%d!a%0$8$a"8%a!8#a$e!f!4'e%d'0&8&a!8#a!8$e!f!4!e!c&e%d)0)8#a#8!e!c!e!f!4!e!c'e%d"a-0!a'8!e!c!e!f!4!e!c(e&d"a"2"a!0(a'e!c!e!f!4!e!c!e!a'e'd"2!f"d!a%d'e!a!e!c!e!f!4!e!c&e&f&1-f%e!c!e!f!4!e'c,e!f+e'c!e!f!4He!fJf]==]),
+  m3=unpackArt(21, [==[51&1$0$1!0&1%1&0!1%0$1$1'0!1%0$1"1)0"1$0$1"1!0#1*0%1"1!0#1,0#1&1-0"1&1-0"1'1)0%151]==]),
   s4=unpackArt(42, [==["fF4"f!4He!f!4!e'c8e'c!e!f!4!e!c*e(d!6'd*e!c!e!f!4!e!c!e!a'e)d!0!6'd'e!a!e!c!e!f!4!e!c(e)d!6!0!6(d(e!c!e!f!4!e!c'e*d"0"6(d'e!c!e!f!4!e!c&e"d!5'd!6"0"6'd!5!d&e!c!e!f!4'e#d"5&d#0#6$d"5#d'e!f!4&e$d!5!6"5#d!6#0#6#d"5!6$d&e!f!4%e%d!5!6#5"d!6#0$6!d"5!6!5%d%e!f!4$e&d"5!6#5!6$0$6"5!6"5&d$e!f!4#e!d"6"7"d"5!6#5!6$0%6!5!6"5#d"7"6#e!f!4"e"d"7"6"7#5!6!5!6%0&6#5#7"6!7"d"e!f!4"e#d#7"6#5!6!5!6%0&6#5#6#7"d"e!f!4"e#d%7$5#6#0!3%6$5%7#d"e!f!4"e$d$7%5#6!0!3!2!3$6$5%7#d"e!f!4"e$d%7$5#6!3!2!1!2!3"6%5$7$d"e!f!4"e%d%7#5#6!2!1!0!1!2!3!6$5%7$d"e!f!4"e#d"a&7#5!6!3!2#0!1!3!6#5%7!d"a"d"e!f!4#e!d$a&7"5!3!2!1#0!1!2!3"5&7$a#e!f!4#e!a"8#a&7!3!2!1%0!1!2!3&7#a"8!a"e!f!4"e$a#8"a%7!3!2!1#0!1!2!3%7"a#8$a!e!f!4#e&a#8!a$7!3!2#0!1!3$7!a#8&a"e!f!4%e'a#8#a!2!1!0!1!2!3"a#8'a$e!f!4!e!c$e)a"8!a!3!2!1!2!3!a"8)a#e!c!e!f!4!e!c&e+a!3!2!3+a%e!c!e!f!4!e!c(e#d!a-1!a"d(e!c!e!f!4!e!c!e!a'e)d!f(d'e!a!e!c!e!f!4!e!c&e(f)2(f%e!c!e!f!4!e'c,e!f+e'c!e!f!4He!fJf]==]),
+  m4=unpackArt(21, [==[51*1"0)1%1"0"1$0!1"0%1%1+0%1"110"1#1/0#1"110"1!130!1#100"1'1(0&151]==]),
   s5=unpackArt(42, [==["fF4"f!4He!f!4!e'c8e'c!e!f!4!e!c*e(d!1'd*e!c!e!f!4!e!c!e!a'e%d"1!0&1$d'e!a!e!c!e!f!4!e!c(e%d"1!0"1!d%1$d(e!c!e!f!4!e!c'e%d"1!0!1%d$1$d'e!c!e!f!4!e!c&e%d!3!1!0!1'd#1!3$d&e!c!e!f!4'e&d#1)d#1%d'e!f!4&e&d!3#1)d#1!3%d&e!f!4%e'd!3#1)d#1!3&d%e!f!4$e(d!3#1)d#1!3'd$e!f!4#e)d!3#1$d!2$d#1!3(d#e!f!4"e*d"3#1"d!2!3!2"d#1"3)d"e!f!4"e+d!3$1!2!3!a!3!2$1!3*d"e!f!4"e%d*0!2!3!a!b!a!3!2%0$1%d"e!f!4"e%d)1!2!3!a!b!8!b!a!3!2(1%d"e!f!4"e%d(1!2!3!a!b#8!b!a!3!2'1%d"e!f!4"e%d)1!2!3!a!b!8!b!a!3!2(1%d"e!f!4"e%d*3!2!3!a!b!a!3!2)3%d"e!f!4#e$d+3!2!3!a!3!2*3$d#e!f!4$e-d!3!1!2!3"2!3,d$e!f!4%e,d!3"1#2!3+d%e!f!4&e+d!3"1#2!3*d&e!f!4'e*d!3"1#2!3)d'e!f!4!e!c&e)d!3"1#2!3(d&e!c!e!f!4!e!c'e'd!3!2"1$2!3&d'e!c!e!f!4!e!c(e&d!3'2!3%d(e!c!e!f!4!e!c!e!a'e$d!3)2!3#d'e!a!e!c!e!f!4!e!c&e'f+3'f%e!c!e!f!4!e'c,e!f+e'c!e!f!4He!fJf]==]),
+  m5=unpackArt(21, [==[51(1&0'1'1(0&1&1)0&1&1)0&1$1-0$1$1-0$1)1$0(1(1%0(1(1&0'151]==]),
   s6=unpackArt(42, [==["fF4"f!4He!f!4!e'c8e'c!e!f!4!e!c*e0d*e!c!e!f!4!e!c!e!a'e2d'e!a!e!c!e!f!4!e!c(e"d)1)d(e!c!e!f!4!e!c'e!d"1(2!d"1(d'e!c!e!f!4!e!c&e!d!1"2(d"2!d"1'd"e"1"e!c!e!f!4'e!d!1!2,d#2"1#d$1"2$e!f!4&e"1!20d"2#1$2&e!f!4%e!1"2&d(a%d#2%d%e!f!4$e!d!2&d%a!9&a,d$e!f!4#e(d#a#9!f#9!0$a+d#e!f!4"e(d"a!0"9"0#f"9"0$a*d"e!f!4"e&d#a!0"9!f"0$f"9#0$a$d#a!d"e!f!4"e%d"a#0"9'f"9%0(a"d"e!f!4"e#d"a%0"9'f"9'0%a#d"e!f!4"e"d"a&0"9'f"9&0$a%d"e!f!4"e$d"a$0"9'f"9$0%a&d"e!f!4"e&d"a#0"9%f"9#0%a(d"e!f!4#e(d"a!0#9!f"9!1"0$a*d#e!f!4$e)d"1"a!9"a!2!1#a+d$e!f!4%e(d$1$a!2!1&d$2"d%e!f!4&e'd$1%d!2!1%d!2"d!2!d&e!f!4'e&d#1'd!1%d!2!d!1!2'e!f!4!e!c&e%d#1'd!2!1%d!1!d!2%e!c!e!f!4!e!c'e$d"1)d!2%1!d!2&e!c!e!f!4!e!c(e#d"1*d&2'e!c!e!f!4!e!c!e!a'e"d!1&d!f(d'e!a!e!c!e!f!4!e!c&e9f%e!c!e!f!4!e'c,e!f+e'c!e!f!4He!fJf]==]),
+  m6=unpackArt(21, [==[51&1%0*1$1*0!1$0"1#1"0!1,0#1$1,0!1"0"1"110"1#1.0$1'1&0"1"0$1'1"0#1%0$1'1!0%1#0%151]==]),
   s7=unpackArt(42, [==["fF4"f!4He!f!4!e'c8e'c!e!f!4!e!c*e0d*e!c!e!f!4!e!c!e!a'e2d'e!a!e!c!e!f!4!e!c(e4d(e!c!e!f!4!e!c'e"d32!d'e!c!e!f!4!e!c&e"d!2!0!8+b!9!b#8"2!d&e!c!e!f!4'e"d"2#0)b"9%8"2!d'e!f!4&e"d!2&0!8'b#9%8"2!d&e!f!4%e"d"2&0"8%b$9&8!2"d%e!f!4$e"d"2(0"8$b%9%8"2"d$e!f!4#e"d"2)0$8!b&9&8"2"d#e!f!4"e"d"2)c!8)b!c(a"2"d"e!f!4"e#d"2(c!8)b!c'a"2#d"e!f!4"e$d"2(c!8'b!c'a"2$d"e!f!4"e%d"2'c!8'b!c&a"2%d"e!f!4"e&d"2'c!8%b!c&a"2&d"e!f!4"e'd"2&c!8%b!c%a"2'd"e!f!4"e(d"2%c!8%b!c$a"2(d"e!f!4#e(d"2%c!8#b!c%a!2(d#e!f!4$e(d"2$c!8#b!c$a"2'd$e!f!4%e(d"2#c!8#b!c#a"2'd%e!f!4&e(d"2#c!8!b!c#a"2'd&e!f!4'e(d"2"c!8!b!c"a"2'd'e!f!4!e!c&e(d"2#c"a"2'd&e!c!e!f!4!e!c'e(d"2"c!a"2'd'e!c!e!f!4!e!c(e(d"2!a"2'd(e!c!e!f!4!e!c!e!a'e(d#2'd'e!a!e!c!e!f!4!e!c&e,f!2,f%e!c!e!f!4!e'c,e!f+e'c!e!f!4He!fJf]==]),
+  m7=unpackArt(21, [==[5151%1,0$1#1/0#1"110"1#1/0#1%1+0%1&1)0&1(1&0'1)1#0)151]==]),
   s8=unpackArt(42, [==["fF4"f!4He!f!4!e'c8e'c!e!f!4!e!c*e0d*e!c!e!f!4!e!c!e!a'e2d'e!a!e!c!e!f!4!e!c(e#d.1#d(e!c!e!f!4!e!c'e$d.2$d'e!c!e!f!4!e!c&e%d.2%d&e!c!e!f!4'e$d!2#d*5$d!2#d'e!f!4&e"d'2*5!d'2!d&e!f!4%e"d$2!d#2!5!6(5$2!d$2!d%e!f!4$e#d"2%d!2!5!6)5!2%d"2"d$e!f!4#e#d"2&d"5!6*5&d"2"d#e!f!4"e$d"2%d#5!6+5%d"2#d"e!f!4"e$d"2%d!5!6-5%d"2#d"e!f!4"e$d"2$d"5!6.5$d"2#d"e!f!4"e$d"2$d01!5$d"2#d"e!f!4"e%d"2"d#4!8$4!8$4!8#4!5!4"d"2$d"e!f!4"e%d$2!4/8!4!5!4$2$d"e!f!4"e&d#2"4#8"4#8"4#8"4!5!4#2%d"e!f!4#e(d!401!5!4'd#e!f!4$e'd!4"5!6.5!4&d$e!f!4%e'd!4/5!4&d%e!f!4&e&d!4/5!4%d&e!f!4'e&d!4-5!4%d'e!f!4!e!c&e%d"4+5"4$d&e!c!e!f!4!e!c'e%d!4*1"4$d'e!c!e!f!4!e!c(e%d*2%d(e!c!e!f!4!e!c!e!a'e$d*2$d'e!a!e!c!e!f!4!e!c&e9f%e!c!e!f!4!e'c,e!f+e'c!e!f!4He!fJf]==]),
+  m8=unpackArt(21, [==[51'1'0'1&1(0!1!0%1$1.0#1#1/0#1#1/0#1$1.0#1&1*0%1'1(0&1(1%0(151]==]),
   s9=unpackArt(42, [==["fF4"f!4He!f!4!e'c8e'c!e!f!4!e!c*e0d*e!c!e!f!4!e!c!e!a'e/d!2"d'e!a!e!c!e!f!4!e!c(e,d$2!1$2'e!c!e!f!4!e!c'e,d"2'1"2&e!c!e!f!4!e!c&e,d"2)1"2%e!c!e!f!4'e,d!5!2+1!2!5&e!f!4&e)d!1#d"2+1"2&e!f!4%e)d#1!d!5"2+1"2!5%e!f!4$e)d%1!5"2+1"2!5!d$e!f!4#e*d%1!5"2+1"2!5"d#e!f!4"e*d'105#d"e!f!4"e)d!1"2"3!2#4#2'1#2"5#d"e!f!4"e(d!1"3!4"3!2$4%2!1&2!5$d"e!f!4"e'd!1$2"3!2+4!1&4#d"e!f!4"e&d!1$2#3!2&4$2#1!2"5%d"e!f!4"e&d!1!3#2#3!4!2%4#5%1!5&d"e!f!4"e%d!1$2%3!2&4!5&1!4&d"e!f!4#e#d!1%2%3!2'4'1!4$d#e!f!4$e!d!1#3!2!4!2#3!4!3!2(4!2"3!2$4"d$e!f!4$e!1&2&3!2)4"3!2%4%e!f!4#e!1'2&3!2*4!3!2&4$e!f!4#e!1#3$2"4%3!2)4"3!2&4#e!f!4!e!c!1'2(3!2*4!3!2'4!c!e!f!4!e!1(2(3!2+4!2(4!e!f!4!e!c"e@2"e!c!e!f!4!e!c!e!a'e)d!f(d'e!a!e!c!e!f!4!e!c&e*9$f&a%f%e!c!e!f!4!e'c,e!f+e'c!e!f!4He!fJf]==]),
+  m9=unpackArt(21, [==[51+1%0%1*1(0#1'1+0#1&1,0#1$1.0#1#1.0$1"110"1!130!1"110"151]==]),
   s10=unpackArt(42, [==["fF4"f!4He!f!4!e'c8e'c!e!f!4!e!c*e(d!2'd%e!0$e!c!e!f!4!e!c!e!a!e#a#e$d!2$d!2$d!2#d#e!a!0!a!e!a!e!c!e!f!4!e!c#e"8!a71%0"e!c!e!f!4!e!c#e"8!a71!2!8!0!a#e!c!e!f!4!e!c#e"8!a82!8!0!a#e!c!e!f!4%e"8!a83"8!a%e!f!4%e#a83#a%e!f!4%e$d!3"1(0!3'0"1"3#d%e!f!4$e%d!3"1#3"0#3!5#3!0#3"1"3$d$e!f!4#e!d#2"d!3"1$0!3#5!1#5!3#0"1"3"d#2#e!f!4"e%d"2!3"1#0!3#5#1#5!3"0"1"3"2$d"e!f!4"e'd!3"1#3$5!1!0"1#5"3"1"3&d"e!f!4"e'd!3"1"0!3#5"1"0!1#5!3!0"1"3&d"e!f!4"e!d&2!3"1"0!3"5"1#0"1"5!3!0"1"3&2"e!f!4"e'd!3"1#3#5"1"0!1#5"3"1"3&d"e!f!4"e'd!3"1"0!3$5!1!0"1#5!3!0"1"3&d"e!f!4"e&d!2!3"1#0!3#5#1#5!3"0"1"3!2%d"e!f!4#e!d$2!d!3"1#3!0!3#5!1#5$3"1"3!d$2#e!f!4$e%d!3"1%0#3!5#3$0"1"3$d$e!f!4%e$d!3"1$0$5!3$5#0"1"3#d%e!f!4%e#a!2!3"1$0$5!0$5#0"1"3#a%e!f!4%e!8!0!a(1#5#1#5&1!2"8!a%e!f!4!e!c#e#0(1!5'1!5&1!2"8!a#e!c!e!f!4!e!c#e!8!0!a82"8!a#e!c!e!f!4!e!c#e"8!a83"8!a#e!c!e!f!4!e!c!e!a!e#a83#a!e!a!e!c!e!f!4!e!c&e,f!2,f%e!c!e!f!4!e'c,e!f+e'c!e!f!4He!fJf]==]),
+  m10=unpackArt(21, [==[51#100"1#1/0#1#1/0#1"110"1"120!1"110"1#1/0#1#1/0#1#1/0#151]==]),
   disk=unpackArt(22, [==[6f!f2b#f!f"b#d*8"d"b"f!f"b#d%8#d"8"d#b!f!f"b#d%8#d"8"d#b!f!f"b#d%8#d"8"d#b!f!f"b#d%8#d"8"d#b!f!f"b#d%8#d"8"d#b!f!f"b/d#b!f!f4b!f!f4b!f!f#b.5#b!f!f#b.5#b!f!f#b.0#b!f!f#b.0#b!f!f#b"0*2"0#b!f!f#b.0#b!f!f#b"0'2%0#b!f!f#b.0#b!f!f4b!f6f]==]),
 }
 local palette={
@@ -616,20 +626,32 @@ local function encode(key)
   cache[key]=entry
   return entry
 end
+-- A glint often changes only a few characters. Skip unchanged 11-character
+-- spans at each end of the row and send at most one blit per monitor row.
+local function sameSpan(y,x)
+  for j=y,y+2 do
+    if sub(frame[j],x,x+21)~=sub(oldRows[j],x,x+21) then return false end
+  end
+  return true
+end
 local function flush()
   for y=0,H-1,3 do
     local a,b,c=frame[y],frame[y+1],frame[y+2]
-    local row=a..b..c
-    if oldRows[y]~=row then
-      oldRows[y]=row
+    if oldRows[y]~=a or oldRows[y+1]~=b or oldRows[y+2]~=c then
+      local lo,hi=1,W
+      if oldRows[y] then
+        while lo+21<hi and sameSpan(y,lo) do lo=lo+22 end
+        while hi-21>lo and sameSpan(y,hi-21) do hi=hi-22 end
+      end
+      oldRows[y],oldRows[y+1],oldRows[y+2]=a,b,c
       local text,fg,bg={},{},{}
-      for x=1,W,2 do
+      for x=lo,hi,2 do
         local k=sub(a,x,x+1)..sub(b,x,x+1)..sub(c,x,x+1)
         local m=cache[k] or encode(k)
-        local n=(x+1)/2
+        local n=(x-lo)/2+1
         text[n],fg[n],bg[n]=m[1],m[2],m[3]
       end
-      mon.setCursorPos(dx+1,dy+1+y/3)
+      mon.setCursorPos(dx+1+(lo-1)/2,dy+1+y/3)
       mon.blit(concat(text),concat(fg),concat(bg))
     end
   end
@@ -664,15 +686,117 @@ local function showMessage(msg,y,tint)
   wide(121,y-1,msg,tint or "1",236)
 end
 local function logo(y) sprite("logo",66,y) end
+-- A separate 48-frame loop. No random calls, sleeps or peripheral queries.
+local scene={tick=0,delay=.2}
+do
+  local stars={
+    {13,13,0},{37,32,14},{86,18,8},{188,12,3},{220,30,7},{160,44,12},
+    {46,7,10},{63,22,4},{81,38,1},{114,5,6},{146,34,11},{167,5,15},
+    {202,19,9},{233,10,5},{22,4,13},{9,23,6},{180,38,1}
+  }
+  local function twinkle(x,y,t)
+    if t<5 then
+      local c=sub("b101b",t+1,t+1)
+      if t==2 then
+        put(x-1,y,"101") put(x,y-1,"1") put(x,y+1,"1")
+      else put(x,y,c) end
+    end
+  end
+  -- Drift the high clouds across the clear strip between the two palms.
+  local function cloud(x,y,w,c)
+    local l,r=max(51,x),min(188,x+w)
+    if r>l then put(l,y,rep(c,r-l)) end
+  end
+  local banks={44,46,48,50,53,56,60,63,67,71}
+  local trail="011bbccdd"
+  local function shootingStar(t)
+    if t<15 or t>34 then return end
+    for i=0,#trail-1 do
+      local age=t-15-i
+      if age>=0 and age<=11 then
+        local x,y=233-4*age,3+age
+        local c=sub(trail,i+1,i+1)
+        put(x,y,rep(c,4))
+        if i==0 then put(x,y-1,"1") put(x,y+1,"1") end
+      end
+    end
+  end
+  function scene.sky()
+    sprite("sky",0,0)
+    local t=scene.tick
+    for _,s in ipairs(stars) do twinkle(s[1],s[2],(t+s[3])%16) end
+    shootingStar(t)
+    for i=-1,1 do
+      local x=46+96*i+t*2
+      cloud(x+9,37,9,"c") cloud(x+5,38,19,"c")
+      cloud(x,39,32,"c") cloud(x+36,39,5,"c")
+      cloud(x+56,42,16,"c") cloud(x+61,41,5,"c")
+    end
+    -- Different speeds for successive ripples. Leave the banks in place.
+    for y=100,119 do
+      local inset=banks[y-99] or 74
+      local shift=floor(.5+math.sin((y*5+t)*math.pi/(y%2==0 and 8 or 12))*(2+y%3))
+      put(inset,y,sub(art.sky[y+1],inset+1+shift,W-inset+shift))
+    end
+    for i=0,7 do
+      local phase=(t+5*i)*math.pi/8
+      local x=121+floor((5+i)*math.sin(phase))
+      local w=6+i+floor(3*math.cos(phase))
+      put(x-floor(w/2),101+i*2,rep(i%3==0 and "0" or "1",w))
+    end
+    for i=0,3 do
+      local x=44+floor(5*math.sin((t+4*i)*math.pi/12))
+      local y=101+i*2
+      put(x+i*5,y,"aaba") put(W-x-i*5-4,y,"abaa")
+    end
+  end
+
+  -- A slanted band of light travels behind the reels. The build supplies
+  -- a 2x3-cell mask for each symbol so its mosaic and colours never change.
+  local light={e="d",d="c",c="b",a="8",["4"]="3"}
+  local function beam(y) return (scene.tick*6-floor(y/2)+65)%288-24 end
+  function scene.trim(y)
+    local x=beam(y)
+    box(0,y,W,1,"2")
+    put(x-14,y,"1111111111100000011111111111")
+  end
+  function scene.tile(key,u,v)
+    local mask=art["m"..key]
+    for j=0,32 do
+      local y=v+j
+      local mid=beam(y)-u
+      if mid>=-6 and mid<51 then
+        local row=mask[1+floor(j/3)]
+        for i=max(1,mid-9),min(40,mid+5) do
+          local col=1+floor(i/2)
+          if (i<mid-6 or i>=mid-2) and sub(row,col,col)=="1" then
+            local x=u+i
+            local c=light[sub(frame[y],x+1,x+1)]
+            if c then put(x,y,c) end
+          end
+        end
+      end
+    end
+    -- Stagger the small glints in the four lapis corner inlays.
+    local phase=(scene.tick+floor(u/42)*7+floor(v/33)*13)%48
+    local right=phase>=24
+    local bottom=phase%24>=12
+    local col,row=right and 19 or 3,bottom and 10 or 2
+    if sub(mask[row],col,col)=="1" then
+      local t=phase%12
+      if t<5 then put(u+(right and 37 or 4),v+(bottom and 28 or 4),sub("b818b",t+1,t+1)) end
+    end
+  end
+end
 local function welcome()
-  sprite("sky",0,0)
+  scene.sky()
   logo(9)
   if not S.id or problem or blocked then
     sprite("disk",110,63)
-    panel(19,105,204,48,"2")
-    wide(121,111,problem or blocked or S.msg~="" and S.msg or "INSERT DISK","1",192)
+    panel(19,113,204,40,"2")
+    wide(121,118,problem or blocked or S.msg~="" and S.msg or "INSERT DISK","1",192)
     if problem or blocked then showMessage("CHECK COMPUTER",133,"8")
-    else button(60,125,122,21,"LEADERBOARD","blue","ranks") end
+    else button(60,129,122,19,"LEADERBOARD","blue","ranks") end
     return
   end
   panel(64,32,114,121)
@@ -700,7 +824,7 @@ local function header()
     wide(p[1],1,p[2],"0",64)
     wide(p[1],9,"$"..n,p[4],64,2)
   end
-  box(0,20,W,1,"2")
+  scene.trim(20)
 end
 local colors={"8","5","9","1","7","b","6","a","0"}
 local leftOrder={4,2,9,6,1,7,8,3,5}
@@ -750,7 +874,10 @@ local function drawTiles()
       end
     else
       for y=1,3 do
-        sprite("s"..(expand[x] and h.sym or g.grid[x][y]),u,21+(y-1)*33)
+        local key=expand[x] and h.sym or g.grid[x][y]
+        local v=21+(y-1)*33
+        sprite("s"..key,u,v)
+        scene.tile(key,u,v)
         if expand[x] then mark(x,y,"8") end
       end
     end
@@ -811,7 +938,7 @@ local function playPage()
   local g=S.game
   header()
   drawTiles()
-  box(0,120,W,1,"2")
+  scene.trim(120)
   local bonus=g.special and (g.free>0 or g.pot>0)
   local busy=request or S.spin or S.flow
   wide(34,123,bonus and "FREE SPIN" or "BET $"..cost(g),"0",65)
@@ -914,7 +1041,7 @@ local function helpPage()
 end
 local function ladderPage()
   local l=S.ladder
-  sprite("sky",0,0)
+  scene.sky()
   panel(42,1,158,127)
   wide(121,5,"RISK LADDER","1",148,2)
   local msg="50% DOUBLE  /  50% ZERO"
@@ -1404,7 +1531,12 @@ local function input(action)
   end
 end
 local function timed(id)
-  if request and id==request.timeout then
+  if scene.timer and id==scene.timer then
+    scene.timer=os.startTimer(scene.delay)
+    scene.tick=(scene.tick+1)%48
+    -- Spinning reels already redraw at a faster cadence.
+    return mon~=nil and not (S.spin or S.help or rank.view)
+  elseif request and id==request.timeout then
     blocked="BANK NOT RESPONDING"
     terminal("Timeout. Disk "..request.id.." / "..request.kind..". No automatic retry.")
     terminal("Check connection and bank log.")
@@ -1444,6 +1576,7 @@ local function run()
   sync(true)
   draw()
   refreshTimer=os.startTimer(.6)
+  scene.timer=os.startTimer(scene.delay)
   rank.tick()
   local leaving
   while true do
